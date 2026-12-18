@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2ead7">
+<title>Sidequest FM — dein kleiner Off-Mode</title>
+<style>
+  :root{color-scheme:light dark;--bg:#f2ead7;--paper:#fffaf0;--ink:#211f1b;--muted:#6d685f;--line:#bdb29d;--accent:#d75631;--acid:#d8ed74;--blue:#6b8e9a;--screen:#202b29;--screen-ink:#d8ed74;--shadow:5px 5px 0 #211f1b;--radius:5px}
+  @media(prefers-color-scheme:dark){:root{--bg:#191a18;--paper:#232521;--ink:#f4ead4;--muted:#b6ad9c;--line:#55584e;--accent:#ff8059;--acid:#d8ed74;--blue:#8bb5c0;--screen:#111b19;--screen-ink:#d8ed74;--shadow:5px 5px 0 #090a09}}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:radial-gradient(var(--ink) .55px,transparent .55px);background-size:5px 5px;z-index:-1}
+  a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:25px 0 48px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 20px;border-bottom:2px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.07em}.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-size:19px}
+  .status{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--acid);border:1px solid var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--acid),transparent 70%)}
+  .hero{padding:34px 0 24px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:end}.eyebrow{font-size:12px;color:var(--accent);font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}.hero h1{font-family:Arial,sans-serif;font-size:clamp(36px,6vw,64px);line-height:.98;letter-spacing:-.055em;margin:0;max-width:720px}.hero h1 span{color:var(--accent)}.hero-note{border-left:3px solid var(--accent);padding:4px 0 4px 15px;color:var(--muted);font-size:14px;max-width:310px}
+  .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(310px,.8fr);gap:20px;align-items:start}.card{background:var(--paper);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--radius)}.card-head{padding:14px 16px;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px}.card-head h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:0}.tag{font-size:10px;line-height:1.4;padding:3px 7px;border:1px solid var(--ink);background:var(--acid);color:#20221b;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}.listening{overflow:hidden}.radio-screen{margin:16px 16px 12px;min-height:208px;background:var(--screen);color:var(--screen-ink);border:2px solid var(--ink);padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.radio-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--screen-ink),transparent 93%) 4px)}.screen-top,.screen-main,.screen-bottom{position:relative;z-index:1}.screen-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;gap:8px}.screen-main{padding:17px 0 13px}.screen-main strong{display:block;color:#fff;font-family:Arial,sans-serif;font-size:clamp(25px,4vw,37px);line-height:1.03;letter-spacing:-.04em}.screen-main p{font-size:12px;margin:8px 0 0;color:var(--screen-ink)}.screen-bottom{display:flex;align-items:center;gap:10px;font-size:11px;text-transform:uppercase}.equalizer{height:22px;display:flex;align-items:end;gap:3px}.equalizer i{display:block;width:4px;background:var(--screen-ink);height:var(--h);animation:beat 850ms ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes beat{to{height:3px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  .radio-actions{padding:0 16px 15px;display:grid;grid-template-columns:1fr auto;gap:8px}.radio-actions input{width:100%;min-width:0;background:var(--bg);border:1.5px solid var(--line);border-radius:3px;padding:10px 11px;color:var(--ink);font-size:13px}.btn{min-height:42px;border:2px solid var(--ink);border-radius:3px;background:var(--accent);color:#fff;font-weight:900;padding:8px 13px;box-shadow:2px 2px 0 var(--ink);text-transform:uppercase;letter-spacing:.04em;font-size:12px}.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}.btn.secondary{background:var(--paper);color:var(--ink)}.hint{margin:0 16px 16px;color:var(--muted);font-size:11px;line-height:1.5}.embed-wrap{padding:0 16px 16px}.embed-wrap iframe{display:block;width:100%;height:152px;border:0;border-radius:4px;background:var(--bg)}.hide{display:none!important}
+  .arcade{overflow:hidden}.game-body{padding:16px}.game-screen{background:var(--screen);border:2px solid var(--ink);padding:12px;color:var(--screen-ink)}.game-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px}.score{color:#fff;font-size:14px;font-weight:900}.canvas-wrap{width:min(100%,320px);margin:auto;background:#182220;border:1px solid #65776c;line-height:0}.canvas-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}.game-controls{display:flex;gap:8px;margin-top:13px}.game-controls .btn{flex:1}.dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,40px);gap:5px;justify-content:center;margin-top:13px}.dpad button{border:1.5px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink);font-weight:900;min-width:44px;min-height:40px}.dpad button[data-dir=up]{grid-column:2}.dpad button[data-dir=left]{grid-column:1;grid-row:2}.dpad button[data-dir=down]{grid-column:2;grid-row:2}.dpad button[data-dir=right]{grid-column:3;grid-row:2}.game-hint{text-align:center;font-size:11px;color:var(--muted);margin:9px 0 0}
+  .ticker{margin-top:22px;border:2px solid var(--ink);background:var(--acid);color:#20221b;box-shadow:var(--shadow);padding:10px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.06em}.ticker strong{font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;padding:22px 2px 0}.kbd{border:1px solid var(--line);padding:1px 5px;border-radius:2px;color:var(--ink)}
+  @media(max-width:760px){.wrap{width:min(100% - 28px,560px);padding-top:17px}.hero{grid-template-columns:1fr;gap:12px;padding:26px 0 20px}.hero-note{max-width:none}.grid{grid-template-columns:1fr;gap:17px}.radio-screen{min-height:190px}.status{font-size:10px}.card-head{padding:12px}.game-body{padding:12px}.radio-actions{padding-left:12px;padding-right:12px}.hint{margin-left:12px;margin-right:12px}.embed-wrap{padding-left:12px;padding-right:12px}.ticker{align-items:flex-start;flex-direction:column}.foot{flex-direction:column}}
+  @media(max-width:390px){.wrap{width:calc(100% - 22px)}header{align-items:flex-start}.brand{font-size:13px}.status{max-width:110px;text-align:right;line-height:1.3}.radio-actions{grid-template-columns:1fr}.radio-actions .btn{width:100%}.game-controls{flex-direction:column}.game-controls .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top" aria-label="Sidequest FM Startseite"><span class="brand-mark" aria-hidden="true">▶</span><span>SIDEQUEST FM</span></a>
+    <div class="status"><span class="dot" aria-hidden="true"></span>OFF-MODE: READY</div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="headline">
+      <div><p class="eyebrow">A tiny corner of the internet</p><h1 id="headline">One more track.<br><span>One more round.</span></h1></div>
+      <p class="hero-note">Kopfhörer auf, Kopf aus. Ein kleiner Ort für gute Gitarren und eine schnelle Runde zwischendurch.</p>
+    </section>
+    <div class="grid">
+      <section class="card listening" aria-labelledby="radio-title">
+        <div class="card-head"><h2 id="radio-title">01 / The listening room</h2><span class="tag">Side A</span></div>
+        <div class="radio-screen" aria-live="polite">
+          <div class="screen-top"><span>SF—FM // NO. 001</span><span id="radioStatus">READY</span></div>
+          <div class="screen-main"><strong id="radioTitle">Your sound.<br>Your rules.</strong><p id="radioSubtitle">Add a playlist link to tune in.</p></div>
+          <div class="screen-bottom"><span class="equalizer" aria-hidden="true"><i style="--h:9px;--d:0ms"></i><i style="--h:18px;--d:120ms"></i><i style="--h:12px;--d:220ms"></i><i style="--h:21px;--d:80ms"></i><i style="--h:8px;--d:170ms"></i><i style="--h:16px;--d:30ms"></i></span><span>INDIE / ALT / YOUR PICK</span></div>
+        </div>
+        <form class="radio-actions" id="radioForm">
+          <label class="hide" for="playlistUrl">Playlist-Link von YouTube oder Spotify</label>
+          <input id="playlistUrl" type="url" inputmode="url" placeholder="YouTube- oder Spotify-Playlist-Link" autocomplete="url">
+          <button class="btn" type="submit">Tune in ↗</button>
+        </form>
+        <div class="embed-wrap hide" id="embedWrap"></div>
+        <p class="hint" id="radioHint">Füge einen YouTube- oder Spotify-Playlist-Link ein. Der Player erscheint hier; die Musik startet erst, wenn du sie abspielst.</p>
+      </section>
+      <section class="card arcade" aria-labelledby="arcade-title">
+        <div class="card-head"><h2 id="arcade-title">02 / The mini arcade</h2><span class="tag">Snake.exe</span></div>
+        <div class="game-body">
+          <div class="game-screen">
+            <div class="game-meta"><span>PLAYER 1</span><span>SCORE <b class="score" id="score">000</b></span></div>
+            <div class="canvas-wrap"><canvas id="game" width="320" height="320" aria-label="Snake-Spielbrett"></canvas></div>
+          </div>
+          <div class="game-controls"><button class="btn" id="startBtn" type="button">Start game</button><button class="btn secondary" id="resetBtn" type="button">Reset</button></div>
+          <div class="dpad" aria-label="Touch-Steuerung">
+            <button type="button" data-dir="up" aria-label="Nach oben">▲</button><button type="button" data-dir="left" aria-label="Nach links">◀</button><button type="button" data-dir="down" aria-label="Nach unten">▼</button><button type="button" data-dir="right" aria-label="Nach rechts">▶</button>
+          </div>
+          <p class="game-hint">Pfeiltasten / WASD oder Touch-Steuerung</p>
+        </div>
+      </section>
+    </div>
+    <div class="ticker"><strong>YOU'RE RIGHT WHERE YOU NEED TO BE.</strong><span>NO SCOREBOARDS. NO PRESSURE. JUST VIBES.</span></div>
+  </main>
+  <footer class="foot"><span>Sidequest FM · tiny internet, big riffs.</span><span>Take your time. Stay a while.</span></footer>
+</div>
+<script>
+(()=>{
+  const form=document.getElementById('radioForm'), input=document.getElementById('playlistUrl'), wrap=document.getElementById('embedWrap'), status=document.getElementById('radioStatus'), title=document.getElementById('radioTitle'), subtitle=document.getElementById('radioSubtitle'), hint=document.getElementById('radioHint');
+  function makeEmbed(raw){try{const u=new URL(raw);const host=u.hostname.replace(/^www\./,'');if(host==='open.spotify.com'){const m=u.pathname.match(/^\/(playlist|album|track)\/([A-Za-z0-9]+)/);if(m)return {src:`https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator`,label:'SPOTIFY // READY'};}if(host==='youtu.be'){const id=u.pathname.slice(1).split('/')[0];if(id)return {src:`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`,label:'YOUTUBE // READY'};}if(host==='youtube.com'||host==='m.youtube.com'||host==='music.youtube.com'){const list=u.searchParams.get('list'),video=u.searchParams.get('v');if(list)return {src:`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}`,label:'YOUTUBE // READY'};if(video)return {src:`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}`,label:'YOUTUBE // READY'};}}catch(e){}return null;}
+  form.addEventListener('submit',e=>{e.preventDefault();const val=input.value.trim(),embed=makeEmbed(val);if(!embed){status.textContent='CHECK LINK';title.innerHTML='Not quite<br>tuned in.';subtitle.textContent='Use a Spotify playlist or YouTube playlist/video link.';hint.textContent='Der Link konnte nicht erkannt werden. Unterstützt werden Spotify-Playlisten und YouTube-Playlisten oder -Videos.';wrap.classList.add('hide');return;}status.textContent=embed.label;title.innerHTML='Your sound.<br>Your rules.';subtitle.textContent='Ready when you are. Press play below.';hint.textContent='Der externe Player lädt über Spotify oder YouTube. Wiedergabe und Verfügbarkeit hängen vom jeweiligen Dienst ab.';wrap.innerHTML=`<iframe title="Eingebetteter Musikplayer" src="${embed.src}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;wrap.classList.remove('hide');});
+  const c=document.getElementById('game'),ctx=c.getContext('2d'),scoreEl=document.getElementById('score'),startBtn=document.getElementById('startBtn'),resetBtn=document.getElementById('resetBtn');
+  const cell=16, count=20;let snake,food,dir,nextDir,score,timer,running,ready=true;
+  function spawnFood(){let p;do{p={x:Math.floor(Math.random()*count),y:Math.floor(Math.random()*count)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));return p}
+  function setup(){clearInterval(timer);snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10}];food=spawnFood();dir={x:1,y:0};nextDir={x:1,y:0};score=0;running=false;ready=true;scoreEl.textContent='000';startBtn.textContent='Start game';draw('PRESS START');}
+  function draw(message=''){ctx.fillStyle='#182220';ctx.fillRect(0,0,320,320);ctx.strokeStyle='rgba(216,237,116,.07)';ctx.lineWidth=1;for(let i=0;i<=count;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,320);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(320,i*cell);ctx.stroke();}ctx.fillStyle='#d75631';ctx.fillRect(food.x*cell+3,food.y*cell+3,10,10);snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#f4ead4':'#d8ed74';ctx.fillRect(s.x*cell+1,s.y*cell+1,14,14)});if(message){ctx.fillStyle='rgba(15,23,21,.74)';ctx.fillRect(22,132,276,56);ctx.fillStyle='#d8ed74';ctx.font='bold 14px monospace';ctx.textAlign='center';ctx.fillText(message,160,166);}}
+  function step(){dir=nextDir;const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(head.x<0||head.y<0||head.x>=count||head.y>=count||snake.some(s=>s.x===head.x&&s.y===head.y)){running=false;clearInterval(timer);startBtn.textContent='Play again';draw('GAME OVER · '+score+' PTS');return;}snake.unshift(head);if(head.x===food.x&&head.y===food.y){score+=10;scoreEl.textContent=String(score).padStart(3,'0');food=spawnFood()}else snake.pop();draw();}
+  function start(){if(running)return;if(ready){ready=false;dir={x:1,y:0};nextDir={x:1,y:0}}running=true;startBtn.textContent='Pause';timer=setInterval(step,125)}
+  function setDir(d){if(!running&&!ready)return;if(d.x!==-dir.x||d.y!==-dir.y)nextDir=d;if(ready)start();}
+  startBtn.addEventListener('click',()=>{if(running){running=false;clearInterval(timer);startBtn.textContent='Resume';draw('PAUSED')}else start()});resetBtn.addEventListener('click',setup);
+  const dirs={ArrowUp:{x:0,y:-1},w:{x:0,y:-1},ArrowDown:{x:0,y:1},s:{x:0,y:1},ArrowLeft:{x:-1,y:0},a:{x:-1,y:0},ArrowRight:{x:1,y:0},d:{x:1,y:0}};
+  document.addEventListener('keydown',e=>{if(dirs[e.key]){e.preventDefault();setDir(dirs[e.key])}if(e.key===' '&&document.activeElement!==input){e.preventDefault();if(running){running=false;clearInterval(timer);startBtn.textContent='Resume';draw('PAUSED')}else start()}});
+  document.querySelectorAll('.dpad button').forEach(b=>b.addEventListener('click',()=>{const m={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};setDir(m[b.dataset.dir])}));
+  let touchStart=null;c.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});c.addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;if(Math.max(Math.abs(dx),Math.abs(dy))>20)setDir(Math.abs(dx)>Math.abs(dy)?{x:Math.sign(dx),y:0}:{x:0,y:Math.sign(dy)});touchStart=null},{passive:true});
+  setup();
+})();
+</script>
+</body>
+</html>
