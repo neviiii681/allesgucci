@@ -61,7 +61,7 @@
   .playlist-panel{margin-top:11px;border:1px solid #a3a3b7;background:#11111a}
   .playlist-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid #85859e;background:linear-gradient(90deg,#3f3e57,#242438);color:#fff}
   .playlist-heading h3{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-  .track-list{list-style:none;margin:0;padding:4px;max-height:220px;overflow:auto}
+  .track-list{list-style:none;margin:0;padding:4px;max-height:220px;overflow:auto;-webkit-overflow-scrolling:touch}
   .track-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:50px;padding:5px 8px;border:1px solid transparent;background:transparent;color:#d8ed74;text-align:left;font:inherit;cursor:pointer}
   .track-row.is-current{border-color:rgba(216,237,116,.5);background:rgba(216,237,116,.1)}
   .track-row strong{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
@@ -69,7 +69,7 @@
   .player-hint{margin:10px 2px 2px;color:#f1eff8;font-size:14px}
 
   /* Equalizer-Fenster (nur im Vollbild sichtbar) */
-  .eq-window{display:none;position:fixed;left:24px;top:430px;width:min(540px,calc(100vw - 32px));z-index:4;background:linear-gradient(150deg,#48475f,#29293c);color:#f5f3ff;border:2px solid #aaa9bf;box-shadow:5px 5px 0 #090a09,inset 2px 2px 0 #d1d0df}
+  .eq-window{display:none;width:100%;max-width:560px;z-index:4;background:linear-gradient(150deg,#48475f,#29293c);color:#f5f3ff;border:2px solid #aaa9bf;box-shadow:5px 5px 0 #090a09,inset 2px 2px 0 #d1d0df}
   body.immersive .eq-window.is-open{display:block}
   .eq-body{padding:10px}
   .eq-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -79,13 +79,15 @@
   .eq-band span{font-size:10px;color:#d8ed74;font-variant-numeric:tabular-nums}
   .eq-band input[type="range"]{writing-mode:vertical-lr;direction:rtl;height:120px;width:28px;accent-color:#d8ed74;cursor:pointer}
 
-  body.immersive{overflow:hidden;background:#000}
-  body.immersive .wrap{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;padding:16px;display:block;overflow:hidden;z-index:2}
+  body.immersive{overflow:auto;background:#000}
+  body.immersive .wrap{position:relative;width:min(1200px,calc(100% - 24px));max-width:none;min-height:100dvh;height:auto;padding:16px 0 40px;display:block;overflow:visible;z-index:2}
   body.immersive header,body.immersive .hero,body.immersive .arcade,body.immersive .ticker,body.immersive .foot{display:none!important}
-  body.immersive main{width:100%;height:100%;position:relative}
-  body.immersive .grid{display:block;height:100%}
-  body.immersive .listening{position:fixed;left:24px;top:24px;width:min(560px,calc(100vw - 32px));z-index:3;box-shadow:0 24px 72px rgba(0,0,0,.65)}
-  @media(max-width:760px){.controls-row{flex-direction:column;align-items:stretch}.volume-control{max-width:none;justify-content:space-between}.volume-control input{max-width:none}.eq-bands{gap:3px;padding:8px}.eq-band input[type="range"]{height:96px;width:22px}}
+  body.immersive main{width:100%;position:relative}
+  body.immersive .grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px}
+  body.immersive .listening{position:relative;flex:1 1 500px;width:min(560px,100%);max-width:100%;z-index:3;box-shadow:0 24px 72px rgba(0,0,0,.65)}
+  body.immersive .eq-window{position:relative;flex:1 1 420px;width:min(560px,100%);max-width:100%}
+  body.immersive .is-free-drag{position:fixed!important;margin:0}
+  @media(max-width:760px){.controls-row{flex-direction:column;align-items:stretch}.volume-control{max-width:none;justify-content:space-between}.volume-control input{max-width:none}.eq-bands{gap:3px;padding:8px}.eq-band input[type="range"]{height:96px;width:22px}body.immersive .listening,body.immersive .eq-window{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -152,10 +154,27 @@
               <li><button class="track-row" type="button" data-track-index="3" aria-current="false"><span>04</span><strong>Rollin'</strong><time data-dur="3">--:--</time></button></li>
             </ol>
           </section>
-          <p class="player-hint" id="playerHint">Im Vollbild kannst du Player und Equalizer frei verschieben.</p>
+          <p class="player-hint" id="playerHint">Im Vollbild kannst du Player und Equalizer verschieben.</p>
           <audio id="audioPlayer" preload="metadata" src="xxl_emo.mp3"></audio>
         </div>
       </section>
+
+      <section class="eq-window is-open" id="eqWindow" aria-label="Equalizer">
+        <div class="eq-titlebar" id="eqDragHandle">
+          <span class="winamp-mark" aria-hidden="true">EQ</span>
+          <span class="winamp-title">Grafischer Equalizer</span>
+          <button class="window-button" id="eqCloseBtn" type="button" aria-label="Equalizer schließen">✕</button>
+        </div>
+        <div class="eq-body">
+          <div class="eq-toolbar">
+            <button id="eqResetBtn" type="button">Flach (0 dB)</button>
+            <button id="eqBassBtn" type="button">Bass-Boost</button>
+            <button id="eqLiveBtn" type="button">Live-V</button>
+          </div>
+          <div class="eq-bands" id="eqBands"></div>
+        </div>
+      </section>
+
       <section class="card arcade" aria-labelledby="arcade-title">
         <div class="card-head"><h2 id="arcade-title">02 / Die Spielecke</h2><span class="tag">Schlange.exe</span></div>
         <div class="game-body">
@@ -175,22 +194,6 @@
   </main>
   <footer class="foot"><span>allesgucci.net</span><span>Lass dir Zeit.</span></footer>
 </div>
-
-<section class="eq-window is-open" id="eqWindow" aria-label="Equalizer">
-  <div class="eq-titlebar" id="eqDragHandle">
-    <span class="winamp-mark" aria-hidden="true">EQ</span>
-    <span class="winamp-title">Grafischer Equalizer</span>
-    <button class="window-button" id="eqCloseBtn" type="button" aria-label="Equalizer schließen">✕</button>
-  </div>
-  <div class="eq-body">
-    <div class="eq-toolbar">
-      <button id="eqResetBtn" type="button">Flach (0 dB)</button>
-      <button id="eqBassBtn" type="button">Bass-Boost</button>
-      <button id="eqLiveBtn" type="button">Live-V</button>
-    </div>
-    <div class="eq-bands" id="eqBands"></div>
-  </div>
-</section>
 
 <script>
 (()=>{
@@ -225,7 +228,6 @@
     if(rowDur&&Number.isFinite(d))rowDur.textContent=durStr;
   };
 
-  // Metadaten aller Songs vorab laden, damit die Längen in der Liste stehen
   tracks.forEach((tr,i)=>{
     const probe=new Audio();
     probe.preload='metadata';
@@ -236,7 +238,6 @@
     });
   });
 
-  // 10-Band Equalizer UI aufbauen
   const eqInputs=eqFreqs.map((hz,i)=>{
     const wrap=document.createElement('label');
     wrap.className='eq-band';
@@ -271,16 +272,13 @@
     filters=eqFreqs.map((hz,i)=>{
       const f=audioCtx.createBiquadFilter();
       f.type=i===0?'lowshelf':(i===eqFreqs.length-1?'highshelf':'peaking');
-      f.frequency.value=hz;
-      f.Q.value=1.2;
-      f.gain.value=Number(eqInputs[i].value);
+      f.frequency.value=hz;f.Q.value=1.2;f.gain.value=Number(eqInputs[i].value);
       return f;
     });
     analyser=audioCtx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.84;
     let node=src;
     for(const f of filters){node.connect(f);node=f;}
-    node.connect(analyser);
-    analyser.connect(audioCtx.destination);
+    node.connect(analyser);analyser.connect(audioCtx.destination);
     return true;
   }
 
@@ -369,29 +367,33 @@
   eqToggleBtn.onclick=()=>setEqOpen(!eqWindow.classList.contains('is-open'));
   eqCloseBtn.onclick=()=>setEqOpen(false);
 
+  function resetFreeDrag(){
+    for(const win of [playerWindow,eqWindow]){
+      win.classList.remove('is-free-drag');
+      win.style.left='';win.style.top='';
+    }
+  }
+
   fsBtn.onclick=()=>{
     const on=!document.body.classList.contains('immersive');
     document.body.classList.toggle('immersive',on);
     fsBtn.setAttribute('aria-pressed',String(on));
     fsBtn.textContent=on?'Zurück':'Vollbild';
-    if(on){
-      playerWindow.style.left='16px';playerWindow.style.top='16px';
-      eqWindow.style.left='16px';eqWindow.style.top=Math.min(window.innerHeight-280,playerWindow.offsetHeight+32)+'px';
-      setEqOpen(true);
-    }else{
-      playerWindow.style.left='';playerWindow.style.top='';
-      eqWindow.style.left='';eqWindow.style.top='';
-    }
+    resetFreeDrag();
+    if(on){setEqOpen(true);window.scrollTo({top:0,behavior:'instant'});}
   };
 
-  // Fenster im Vollbild frei verschieben (Maus + Touch)
   function makeDraggable(handle,win){
     let active=false,startX=0,startY=0,origX=0,origY=0;
     handle.addEventListener('pointerdown',e=>{
       if(!document.body.classList.contains('immersive'))return;
       if(e.target.closest('button'))return;
-      active=true;win.classList.add('is-dragging');
+      if(window.innerWidth<=760)return;
+      active=true;
       const rect=win.getBoundingClientRect();
+      win.classList.add('is-free-drag','is-dragging');
+      win.style.left=rect.left+'px';
+      win.style.top=rect.top+'px';
       origX=rect.left;origY=rect.top;startX=e.clientX;startY=e.clientY;
       handle.setPointerCapture(e.pointerId);
     });
