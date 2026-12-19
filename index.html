@@ -120,10 +120,11 @@
             </label>
           </div>
           <section class="playlist-panel">
-            <div class="playlist-heading"><h3>Wiedergabeliste</h3><span>2 DEMO-TITEL</span></div>
+            <div class="playlist-heading"><h3>Wiedergabeliste</h3><span>3 TITEL</span></div>
             <ol class="track-list" id="trackList">
               <li><button class="track-row is-current" type="button" data-track-index="0" aria-current="true"><span>01</span><span><strong>Pixelregen</strong><small>Retro-Demo</small></span><time>00:16</time></button></li>
               <li><button class="track-row" type="button" data-track-index="1" aria-current="false"><span>02</span><span><strong>Mitternachtsfahrt</strong><small>Retro-Demo</small></span><time>00:18</time></button></li>
+              <li><button class="track-row" type="button" data-track-index="2" aria-current="false"><span>03</span><span><strong>XXL Emo</strong><small>Eigener Track</small></span><time>--:--</time></button></li>
             </ol>
           </section>
           <p class="player-hint" id="playerHint">Visualisierer an = Vollbild-Effekt im Hintergrund. Aus = tiefschwarz.</p>
@@ -153,7 +154,8 @@
 (()=>{
   const tracks=[
     {title:'Pixelregen',artist:'Original-Demo · Retrosynthesizer',src:'demo-pixelregen.mp3'},
-    {title:'Mitternachtsfahrt',artist:'Original-Demo · Nachtfahrt-Synthesizer',src:'demo-mitternachtsfahrt.mp3'}
+    {title:'Mitternachtsfahrt',artist:'Original-Demo · Nachtfahrt-Synthesizer',src:'demo-mitternachtsfahrt.mp3'},
+    {title:'XXL Emo',artist:'Eigener Track',src:'xxl_emo.mp3'}
   ];
   const audio=document.getElementById('audioPlayer'),playPause=document.getElementById('playPause'),statusEl=document.getElementById('playerStatus'),
         titleEl=document.getElementById('currentTitle'),artistEl=document.getElementById('currentArtist'),clockEl=document.getElementById('trackClock'),
