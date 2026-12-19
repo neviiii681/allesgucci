@@ -63,8 +63,11 @@
   .mode-control{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px}
   .mode-control select{min-height:44px;padding:6px 28px 6px 10px;border:1px solid #bcbccd;border-radius:2px;background:#e6e3d8;color:#171722;font:inherit}
   .playlist-panel{margin-top:11px;border:1px solid #a3a3b7;background:#11111a}
-  .playlist-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid #85859e;background:linear-gradient(90deg,#3f3e57,#242438);color:#fff}
+  .playlist-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 10px;border-bottom:1px solid #85859e;background:linear-gradient(90deg,#3f3e57,#242438);color:#fff}
   .playlist-heading h3{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .playlist-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .mini-btn{min-height:32px;padding:4px 8px;border:1px solid #c7c7d4;border-radius:2px;background:linear-gradient(145deg,#e2e2eb,#8d8da3);color:#171722;font:inherit;font-weight:900;font-size:11px;text-transform:uppercase}
+  .mini-btn.accent{background:linear-gradient(145deg,#ecf7a5,#a6c04c)}
   .track-list{list-style:none;margin:0;padding:4px;max-height:220px;overflow:auto;-webkit-overflow-scrolling:touch}
   .track-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:50px;padding:5px 8px;border:1px solid transparent;background:transparent;color:#d8ed74;text-align:left;font:inherit;cursor:pointer}
   .track-row.is-current{border-color:rgba(216,237,116,.5);background:rgba(216,237,116,.1)}
@@ -72,14 +75,16 @@
   .track-row time{font-variant-numeric:tabular-nums;white-space:nowrap}
   .player-hint{margin:10px 2px 2px;color:#f1eff8;font-size:14px}
 
-  .spotify-panel{margin-top:11px;padding:12px;border:1px solid #a3a3b7;background:#11111a;color:#f5f3ff}
-  .spotify-panel h3{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#d8ed74}
-  .spotify-grid{display:grid;gap:8px;margin-top:10px}
-  .spotify-grid input{width:100%;min-height:40px;padding:6px 10px;border:1px solid #85859e;border-radius:2px;background:#1d1d2b;color:#fff}
-  .spotify-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .spotify-actions button{min-height:40px;padding:6px 12px;border:1px solid #c7c7d4;border-radius:2px;background:linear-gradient(145deg,#e2e2eb,#8d8da3);color:#171722;font-weight:900;font-size:12px}
-  .spotify-actions .primary{background:linear-gradient(145deg,#ecf7a5,#a6c04c)}
-  .spotify-note{margin:10px 0 0;font-size:12px;color:#c7c5d8}
+  .spotify-panel,.sc-panel{margin-top:11px;padding:12px;border:1px solid #a3a3b7;background:#11111a;color:#f5f3ff}
+  .spotify-panel h3,.sc-panel h3{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#d8ed74}
+  .spotify-grid,.sc-grid{display:grid;gap:8px;margin-top:10px}
+  .spotify-grid input,.sc-grid input{width:100%;min-height:40px;padding:6px 10px;border:1px solid #85859e;border-radius:2px;background:#1d1d2b;color:#fff}
+  .spotify-actions,.sc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .spotify-actions button,.sc-actions button{min-height:40px;padding:6px 12px;border:1px solid #c7c7d4;border-radius:2px;background:linear-gradient(145deg,#e2e2eb,#8d8da3);color:#171722;font-weight:900;font-size:12px}
+  .spotify-actions .primary,.sc-actions .primary{background:linear-gradient(145deg,#ecf7a5,#a6c04c)}
+  .spotify-note,.sc-note{margin:10px 0 0;font-size:12px;color:#c7c5d8}
+  .sc-frame-wrap{margin-top:10px;border:1px solid #55584e;background:#090d0b;min-height:166px}
+  .sc-frame-wrap iframe{display:block;width:100%;height:166px;border:0}
   .is-hidden{display:none!important}
 
   .eq-window{display:none;width:540px;max-width:100%;flex:0 0 540px;z-index:4;background:linear-gradient(150deg,#48475f,#29293c);color:#f5f3ff;border:2px solid #aaa9bf;box-shadow:5px 5px 0 #090a09,inset 2px 2px 0 #d1d0df}
@@ -120,6 +125,7 @@
         <div class="source-tabs" role="tablist" aria-label="Musikquelle">
           <button class="source-tab" id="tabLocal" type="button" role="tab" aria-selected="true" data-source="local">Lokal</button>
           <button class="source-tab" id="tabSpotify" type="button" role="tab" aria-selected="false" data-source="spotify">Spotify</button>
+          <button class="source-tab" id="tabSoundCloud" type="button" role="tab" aria-selected="false" data-source="soundcloud">SoundCloud</button>
         </div>
         <div class="winamp-shell">
           <div class="winamp-titlebar" id="playerDragHandle">
@@ -167,13 +173,17 @@
           </div>
 
           <section class="playlist-panel" id="localPanel">
-            <div class="playlist-heading"><h3>Wiedergabeliste</h3><span>4 TITEL</span></div>
-            <ol class="track-list" id="trackList">
-              <li><button class="track-row is-current" type="button" data-track-index="0" aria-current="true"><span>01</span><strong>XXL Emo</strong><time data-dur="0">--:--</time></button></li>
-              <li><button class="track-row" type="button" data-track-index="1" aria-current="false"><span>02</span><strong>Faint</strong><time data-dur="1">--:--</time></button></li>
-              <li><button class="track-row" type="button" data-track-index="2" aria-current="false"><span>03</span><strong>Bring me to life</strong><time data-dur="2">--:--</time></button></li>
-              <li><button class="track-row" type="button" data-track-index="3" aria-current="false"><span>04</span><strong>Rollin'</strong><time data-dur="3">--:--</time></button></li>
-            </ol>
+            <div class="playlist-heading">
+              <h3>Wiedergabeliste · <span id="trackCountLabel">1 TITEL</span></h3>
+              <div class="playlist-actions">
+                <button class="mini-btn accent" id="addFilesBtn" type="button">+ Songs</button>
+                <button class="mini-btn" id="addFolderBtn" type="button">+ Ordner</button>
+                <button class="mini-btn" id="clearUploadsBtn" type="button">Uploads leeren</button>
+              </div>
+            </div>
+            <input id="filePicker" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac,.flac,.opus" multiple hidden>
+            <input id="folderPicker" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a,.aac,.flac,.opus" webkitdirectory directory multiple hidden>
+            <ol class="track-list" id="trackList"></ol>
           </section>
 
           <section class="spotify-panel is-hidden" id="spotifyPanel">
@@ -192,7 +202,26 @@
             </div>
           </section>
 
-          <p class="player-hint" id="playerHint">Im Lokal-Tab: Vollbild + EQ. Im Spotify-Tab: Random-Visualizer mit Pause-Sync.</p>
+          <section class="sc-panel is-hidden" id="scPanel">
+            <h3>SoundCloud Playlist / Track</h3>
+            <p class="sc-note">Link einfügen und laden. Play/Pause steuerst du direkt im SoundCloud-Widget; der Visualizer läuft im Random-Takt und versucht, über Widget-Events mitzupausieren.</p>
+            <div class="sc-grid">
+              <label>SoundCloud-Link
+                <input id="scUrlInput" type="url" placeholder="https://soundcloud.com/artist/sets/playlist">
+              </label>
+            </div>
+            <div class="sc-actions">
+              <button class="primary" id="scLoadBtn" type="button">Playlist laden</button>
+              <button id="scVisPlayBtn" type="button">Vis: Läuft</button>
+              <button id="scVisPauseBtn" type="button">Vis: Pause</button>
+              <button id="scClearBtn" type="button">Leeren</button>
+            </div>
+            <div class="sc-frame-wrap" id="scFrameWrap">
+              <iframe id="scFrame" title="SoundCloud Player" allow="autoplay" src="about:blank"></iframe>
+            </div>
+          </section>
+
+          <p class="player-hint" id="playerHint">Eigene Songs bleiben nur bis zum Schließen der Seite im Speicher. Ordner-Upload geht auf PC &amp; oft Android.</p>
           <audio id="audioPlayer" preload="metadata" src="xxl_emo.mp3"></audio>
         </div>
       </section>
@@ -243,29 +272,33 @@
 
 <script>
 (()=>{
-  const tracks=[
-    {title:'XXL Emo',src:'xxl_emo.mp3'},
-    {title:'Faint',src:'Faint.mp3'},
-    {title:'Bring me to life',src:'Bring_me_to_life.mp3'},
-    {title:'Rollin\'',src:'Rollin\'.mp3'}
+  const baseTracks=[
+    {title:'XXL Emo',src:'xxl_emo.mp3',isObjectUrl:false}
   ];
+  let tracks=baseTracks.slice();
   const eqFreqs=[60,170,310,600,1000,3000,6000,12000,14000,16000];
   const audio=document.getElementById('audioPlayer'),playPause=document.getElementById('playPause'),statusEl=document.getElementById('playerStatus'),
         titleEl=document.getElementById('currentTitle'),clockEl=document.getElementById('trackClock'),
         elapsedEl=document.getElementById('elapsedTime'),durationEl=document.getElementById('durationTime'),seekBar=document.getElementById('seekBar'),
-        volEl=document.getElementById('volumeControl'),listEl=document.getElementById('trackList'),hintEl=document.getElementById('playerHint'),
+        volEl=document.getElementById('volumeControl'),listEl=document.getElementById('trackList'),trackCountLabel=document.getElementById('trackCountLabel'),hintEl=document.getElementById('playerHint'),
+        filePicker=document.getElementById('filePicker'),folderPicker=document.getElementById('folderPicker'),
+        addFilesBtn=document.getElementById('addFilesBtn'),addFolderBtn=document.getElementById('addFolderBtn'),clearUploadsBtn=document.getElementById('clearUploadsBtn'),
         visToggle=document.getElementById('visualizerToggle'),visMode=document.getElementById('visualizerMode'),
         fsBtn=document.getElementById('fullscreenBtn'),eqToggleBtn=document.getElementById('eqToggleBtn'),
         eqWindow=document.getElementById('eqWindow'),eqCloseBtn=document.getElementById('eqCloseBtn'),eqBandsEl=document.getElementById('eqBands'),
         playerWindow=document.getElementById('playerWindow'),canvas=document.getElementById('visualizerBg'),ctx=canvas.getContext('2d'),
         sourceTag=document.getElementById('sourceTag'),deckSourceLabel=document.getElementById('deckSourceLabel'),visFooterMode=document.getElementById('visFooterMode'),
-        localControls=document.getElementById('localControls'),localPanel=document.getElementById('localPanel'),spotifyPanel=document.getElementById('spotifyPanel'),
+        localControls=document.getElementById('localControls'),localPanel=document.getElementById('localPanel'),
+        spotifyPanel=document.getElementById('spotifyPanel'),scPanel=document.getElementById('scPanel'),
         spotifyClientInput=document.getElementById('spotifyClientId'),spotifyLoginBtn=document.getElementById('spotifyLoginBtn'),
-        spotifyPlayBtn=document.getElementById('spotifyPlayBtn'),spotifyPauseBtn=document.getElementById('spotifyPauseBtn'),spotifyLogoutBtn=document.getElementById('spotifyLogoutBtn');
+        spotifyPlayBtn=document.getElementById('spotifyPlayBtn'),spotifyPauseBtn=document.getElementById('spotifyPauseBtn'),spotifyLogoutBtn=document.getElementById('spotifyLogoutBtn'),
+        scUrlInput=document.getElementById('scUrlInput'),scLoadBtn=document.getElementById('scLoadBtn'),
+        scVisPlayBtn=document.getElementById('scVisPlayBtn'),scVisPauseBtn=document.getElementById('scVisPauseBtn'),
+        scClearBtn=document.getElementById('scClearBtn'),scFrame=document.getElementById('scFrame');
 
   const fbCanvas=document.createElement('canvas'),fbCtx=fbCanvas.getContext('2d');
   let idx=0,stopReq=false,visOn=false,audioCtx=null,analyser=null,filters=[],raf=null,t=0;
-  let sourceMode='local',spotifyConnected=false,spotifyPlaying=false;
+  let sourceMode='local',spotifyConnected=false,spotifyPlaying=false,scPlaying=false;
   const particles=Array.from({length:140},()=>({a:Math.random()*Math.PI*2,r:Math.random(),s:.002+Math.random()*.006,hue:Math.random()*360}));
 
   const fmt=v=>{if(!Number.isFinite(v)||v<0)return'--:--';const n=Math.floor(v);return`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`};
@@ -279,12 +312,65 @@
     if(rowDur&&Number.isFinite(d))rowDur.textContent=durStr;
   };
 
-  tracks.forEach((tr,i)=>{
-    const probe=new Audio();probe.preload='metadata';probe.src=encodeURI(tr.src);
+  function probeDuration(tr,i){
+    const probe=new Audio();probe.preload='metadata';probe.src=tr.src;
     probe.addEventListener('loadedmetadata',()=>{
       const el=listEl.querySelector(`time[data-dur="${i}"]`);
       if(el&&Number.isFinite(probe.duration))el.textContent=fmt(probe.duration);
     });
+  }
+
+  function renderPlaylist(){
+    trackCountLabel.textContent=`${tracks.length} ${tracks.length===1?'TITEL':'TITEL'}`;
+    listEl.innerHTML='';
+    tracks.forEach((tr,i)=>{
+      const li=document.createElement('li');
+      const btn=document.createElement('button');
+      const active=i===idx;
+      btn.className='track-row'+(active?' is-current':'');
+      btn.type='button';btn.dataset.trackIndex=String(i);btn.setAttribute('aria-current',String(active));
+      const num=document.createElement('span');num.textContent=String(i+1).padStart(2,'0');
+      const strong=document.createElement('strong');strong.textContent=tr.title;
+      const time=document.createElement('time');time.dataset.dur=String(i);time.textContent='--:--';
+      btn.append(num,strong,time);li.append(btn);listEl.append(li);
+      probeDuration(tr,i);
+    });
+  }
+
+  function isAudioFile(file){
+    if(file.type&&file.type.startsWith('audio/'))return true;
+    return /\.(mp3|ogg|wav|m4a|aac|flac|opus|webm)$/i.test(file.name);
+  }
+
+  function addFilesToPlaylist(fileList){
+    const files=Array.from(fileList||[]).filter(isAudioFile);
+    if(!files.length){hintEl.textContent='Keine unterstützten Audio-Dateien gefunden.';return;}
+    files.sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,'de'));
+    const firstNewIdx=tracks.length;
+    for(const f of files){
+      const cleanName=(f.webkitRelativePath||f.name).replace(/\.[^.]+$/,'');
+      tracks.push({title:cleanName,src:URL.createObjectURL(f),isObjectUrl:true});
+    }
+    renderPlaylist();
+    selectTrack(firstNewIdx,true);
+    hintEl.textContent=`${files.length} Song(s) nur für diese Sitzung hinzugefügt.`;
+  }
+
+  addFilesBtn.onclick=()=>{filePicker.value='';filePicker.click();};
+  addFolderBtn.onclick=()=>{folderPicker.value='';folderPicker.click();};
+  filePicker.onchange=()=>addFilesToPlaylist(filePicker.files);
+  folderPicker.onchange=()=>addFilesToPlaylist(folderPicker.files);
+
+  clearUploadsBtn.onclick=()=>{
+    for(const tr of tracks)if(tr.isObjectUrl&&tr.src)URL.revokeObjectURL(tr.src);
+    tracks=baseTracks.slice();
+    renderPlaylist();
+    selectTrack(0,false);
+    hintEl.textContent='Lokale Sitzungs-Uploads entfernt.';
+  };
+
+  window.addEventListener('beforeunload',()=>{
+    for(const tr of tracks)if(tr.isObjectUrl&&tr.src)URL.revokeObjectURL(tr.src);
   });
 
   const eqInputs=eqFreqs.map((hz,i)=>{
@@ -301,7 +387,7 @@
   document.getElementById('eqLiveBtn').onclick=()=>applyEqPreset([-3,-1,2,4,5,4,2,-1,2,3]);
 
   function selectTrack(i,auto=false){
-    idx=(i+tracks.length)%tracks.length;const tr=tracks[idx];stopReq=false;audio.pause();audio.src=encodeURI(tr.src);audio.load();
+    idx=(i+tracks.length)%tracks.length;const tr=tracks[idx];stopReq=false;audio.pause();audio.src=tr.isObjectUrl?tr.src:encodeURI(tr.src);audio.load();
     if(sourceMode==='local')titleEl.textContent=tr.title;
     listEl.querySelectorAll('[data-track-index]').forEach(b=>{const a=Number(b.dataset.trackIndex)===idx;b.classList.toggle('is-current',a);b.setAttribute('aria-current',String(a));});
     if(sourceMode==='local')setStatus('BEREIT');syncBtn();syncProg();if(auto&&sourceMode==='local')playNow();
@@ -317,7 +403,7 @@
   async function playNow(){
     ensureAudio();stopReq=false;
     try{if(audioCtx&&audioCtx.state==='suspended')await audioCtx.resume();await audio.play();}
-    catch{setStatus('FEHLER');hintEl.textContent='Song nicht gefunden – prüf die Dateinamen im Repo.';}
+    catch{setStatus('FEHLER');hintEl.textContent='Song konnte nicht abgespielt werden.';}
   }
   document.getElementById('previousTrack').onclick=()=>selectTrack(idx-1,!audio.paused);
   document.getElementById('nextTrack').onclick=()=>selectTrack(idx+1,!audio.paused);
@@ -326,7 +412,7 @@
   listEl.onclick=e=>{const b=e.target.closest('[data-track-index]');if(b)selectTrack(Number(b.dataset.trackIndex),true);};
   audio.addEventListener('play',()=>{stopReq=false;setStatus('SPIELT');syncBtn();syncVisLoop();});
   audio.addEventListener('pause',()=>{syncBtn();if(stopReq)setStatus('GESTOPPT');else if(audio.currentTime>0&&!audio.ended)setStatus('PAUSIERT');else if(!audio.ended)setStatus('BEREIT');syncVisLoop();});
-  audio.addEventListener('ended',()=>selectTrack(idx+1,true));
+  audio.addEventListener('ended',()=>{if(idx+1<tracks.length)selectTrack(idx+1,true);else{audio.currentTime=0;syncProg();setStatus('BEREIT');syncBtn();syncVisLoop();}});
   audio.addEventListener('timeupdate',syncProg);audio.addEventListener('loadedmetadata',syncProg);audio.addEventListener('durationchange',syncProg);
   seekBar.oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seekBar.value);};
   volEl.oninput=()=>{audio.volume=Number(volEl.value);};audio.volume=Number(volEl.value);
@@ -334,7 +420,8 @@
   function shouldVisRun(){
     if(!visOn)return false;
     if(sourceMode==='local')return !audio.paused&&!audio.ended;
-    return spotifyPlaying;
+    if(sourceMode==='spotify')return spotifyPlaying;
+    return scPlaying;
   }
   function syncVisLoop(){
     if(shouldVisRun()){if(!raf)raf=requestAnimationFrame(drawMilkDrop);}
@@ -343,31 +430,36 @@
 
   function setSourceMode(mode){
     sourceMode=mode;
-    const isSpot=mode==='spotify';
-    document.getElementById('tabLocal').setAttribute('aria-selected',String(!isSpot));
+    const isLocal=mode==='local',isSpot=mode==='spotify',isSc=mode==='soundcloud';
+    document.getElementById('tabLocal').setAttribute('aria-selected',String(isLocal));
     document.getElementById('tabSpotify').setAttribute('aria-selected',String(isSpot));
-    localControls.classList.toggle('is-hidden',isSpot);
-    localPanel.classList.toggle('is-hidden',isSpot);
+    document.getElementById('tabSoundCloud').setAttribute('aria-selected',String(isSc));
+    localControls.classList.toggle('is-hidden',!isLocal);
+    localPanel.classList.toggle('is-hidden',!isLocal);
     spotifyPanel.classList.toggle('is-hidden',!isSpot);
-    sourceTag.textContent=isSpot?'Spotify + Random Vis':'Winamp + MilkDrop';
-    deckSourceLabel.textContent=isSpot?'SPOTIFY-DECK':'LOKAL-DECK';
-    visFooterMode.textContent=isSpot?'RANDOM-TAKT (PAUSE-SYNC)':'AUDIO-REAKTIV';
-    if(isSpot){
+    scPanel.classList.toggle('is-hidden',!isSc);
+    if(isLocal){
+      sourceTag.textContent='Winamp + MilkDrop';deckSourceLabel.textContent='LOKAL-DECK';visFooterMode.textContent='AUDIO-REAKTIV';
+      titleEl.textContent=tracks[idx].title;syncProg();setStatus(!audio.paused&&!audio.ended?'SPIELT':'BEREIT');
+      hintEl.textContent='Eigene Songs bleiben nur bis zum Schließen der Seite im Speicher.';
+    }else if(isSpot){
       audio.pause();
-      titleEl.textContent=spotifyConnected?'Spotify Verbunden':'Spotify Login';
-      clockEl.textContent='PREMIUM';
+      sourceTag.textContent='Spotify + Random Vis';deckSourceLabel.textContent='SPOTIFY-DECK';visFooterMode.textContent='RANDOM-TAKT (PAUSE-SYNC)';
+      titleEl.textContent=spotifyConnected?'Spotify Verbunden':'Spotify Login';clockEl.textContent='PREMIUM';
       setStatus(spotifyPlaying?'SPIELT':'PAUSIERT');
       hintEl.textContent='Spotify-Modus: Visualizer läuft zufällig und pausiert bei Pause.';
     }else{
-      titleEl.textContent=tracks[idx].title;
-      syncProg();
-      setStatus(!audio.paused&&!audio.ended?'SPIELT':'BEREIT');
-      hintEl.textContent='Im Vollbild kannst du Player und Equalizer verschieben.';
+      audio.pause();
+      sourceTag.textContent='SoundCloud + Random Vis';deckSourceLabel.textContent='SOUNDCLOUD-DECK';visFooterMode.textContent='RANDOM-TAKT (WIDGET)';
+      titleEl.textContent='SoundCloud Widget';clockEl.textContent='EMBED';
+      setStatus(scPlaying?'SPIELT':'PAUSIERT');
+      hintEl.textContent='SoundCloud-Modus: Play/Pause im Widget nutzen; Vis-Tasten als Fallback.';
     }
     syncVisLoop();
   }
   document.getElementById('tabLocal').onclick=()=>setSourceMode('local');
   document.getElementById('tabSpotify').onclick=()=>setSourceMode('spotify');
+  document.getElementById('tabSoundCloud').onclick=()=>setSourceMode('soundcloud');
 
   spotifyLoginBtn.onclick=()=>{
     const cid=spotifyClientInput.value.trim();
@@ -380,6 +472,28 @@
   spotifyPlayBtn.onclick=()=>{spotifyPlaying=true;setStatus('SPIELT');syncVisLoop();};
   spotifyPauseBtn.onclick=()=>{spotifyPlaying=false;setStatus('PAUSIERT');syncVisLoop();};
   spotifyLogoutBtn.onclick=()=>{spotifyConnected=false;spotifyPlaying=false;titleEl.textContent='Spotify Login';setStatus('BEREIT');syncVisLoop();};
+
+  scLoadBtn.onclick=()=>{
+    const raw=scUrlInput.value.trim();
+    if(!/^https?:\/\/(www\.|m\.)?soundcloud\.com\//i.test(raw)){
+      hintEl.textContent='Bitte einen gültigen soundcloud.com-Link einfügen.';return;
+    }
+    scFrame.src=`https://w.soundcloud.com/player/?url=${encodeURIComponent(raw)}&auto_play=false&visual=false&color=%23d75631`;
+    titleEl.textContent='SoundCloud Geladen';setStatus('BEREIT');
+    hintEl.textContent='Playlist geladen. Starte im Widget – falls der Vis nicht automatisch folgt, nutze Vis: Läuft/Pause.';
+  };
+  scVisPlayBtn.onclick=()=>{scPlaying=true;setStatus('SPIELT');syncVisLoop();};
+  scVisPauseBtn.onclick=()=>{scPlaying=false;setStatus('PAUSIERT');syncVisLoop();};
+  scClearBtn.onclick=()=>{scUrlInput.value='';scFrame.src='about:blank';scPlaying=false;titleEl.textContent='SoundCloud Widget';setStatus('BEREIT');syncVisLoop();};
+
+  window.addEventListener('message',e=>{
+    if(e.source!==scFrame.contentWindow)return;
+    let data=e.data;
+    if(typeof data==='string'){try{data=JSON.parse(data);}catch{return;}}
+    if(!data||typeof data.method!=='string')return;
+    if(data.method==='play'||data.method==='ready'){scPlaying=true;if(sourceMode==='soundcloud')setStatus('SPIELT');syncVisLoop();}
+    if(data.method==='pause'||data.method==='finish'){scPlaying=false;if(sourceMode==='soundcloud')setStatus('PAUSIERT');syncVisLoop();}
+  });
 
   function resize(){
     const dpr=Math.min(window.devicePixelRatio||1,2);
@@ -555,7 +669,7 @@
   document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button'))return;const d=keyMap[e.key];if(d){e.preventDefault();applyDir(d);}});
   document.querySelectorAll('#dpad button').forEach(b=>b.onclick=()=>applyDir(b.dataset.dir));
 
-  snakeSetup();selectTrack(0,false);
+  snakeSetup();renderPlaylist();selectTrack(0,false);
 })();
 </script>
 </body>
