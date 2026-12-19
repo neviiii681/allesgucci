@@ -42,7 +42,7 @@
   .window-button,.transport-button,.visualizer-toggle,.eq-toggle{min-width:44px;min-height:44px;border:1px solid #c7c7d4;border-radius:2px;background:linear-gradient(145deg,#e2e2eb,#8d8da3);color:#171722;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #5c5c70;font:inherit;font-weight:900;cursor:pointer;flex:0 0 auto}
   .window-button{margin-left:auto;padding:5px 10px;font-size:14px;white-space:nowrap}
   .eq-toggle{display:none;padding:5px 10px;font-size:14px;white-space:nowrap}
-  body.immersive .eq-toggle{display:inline-flex;align-items:center;justify-content:center}
+  body.immersive.source-local .eq-toggle{display:inline-flex;align-items:center;justify-content:center}
   .eq-toggle[aria-pressed="true"]{background:linear-gradient(145deg,#eaf7a5,#bfd85b)}
   .winamp-display{margin-top:9px;padding:12px;border:2px solid #13131c;background:linear-gradient(180deg,#07120d,#0b1811);box-shadow:inset 0 0 22px rgba(0,0,0,.55);color:#d8ed74}
   .display-topline,.display-footer{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.4;letter-spacing:.07em;text-transform:uppercase}
@@ -75,20 +75,20 @@
   .track-row time{font-variant-numeric:tabular-nums;white-space:nowrap}
   .player-hint{margin:10px 2px 2px;color:#f1eff8;font-size:14px}
 
-  .spotify-panel,.sc-panel{margin-top:11px;padding:12px;border:1px solid #a3a3b7;background:#11111a;color:#f5f3ff}
-  .spotify-panel h3,.sc-panel h3{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#d8ed74}
-  .spotify-grid,.sc-grid{display:grid;gap:8px;margin-top:10px}
-  .spotify-grid input,.sc-grid input{width:100%;min-height:40px;padding:6px 10px;border:1px solid #85859e;border-radius:2px;background:#1d1d2b;color:#fff}
-  .spotify-actions,.sc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .spotify-actions button,.sc-actions button{min-height:40px;padding:6px 12px;border:1px solid #c7c7d4;border-radius:2px;background:linear-gradient(145deg,#e2e2eb,#8d8da3);color:#171722;font-weight:900;font-size:12px}
-  .spotify-actions .primary,.sc-actions .primary{background:linear-gradient(145deg,#ecf7a5,#a6c04c)}
-  .spotify-note,.sc-note{margin:10px 0 0;font-size:12px;color:#c7c5d8}
+  .sc-panel{margin-top:11px;padding:12px;border:1px solid #a3a3b7;background:#11111a;color:#f5f3ff}
+  .sc-panel h3{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#d8ed74}
+  .sc-grid{display:grid;gap:8px;margin-top:10px}
+  .sc-grid input{width:100%;min-height:40px;padding:6px 10px;border:1px solid #85859e;border-radius:2px;background:#1d1d2b;color:#fff}
+  .sc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .sc-actions button{min-height:40px;padding:6px 12px;border:1px solid #c7c7d4;border-radius:2px;background:linear-gradient(145deg,#e2e2eb,#8d8da3);color:#171722;font-weight:900;font-size:12px}
+  .sc-actions .primary{background:linear-gradient(145deg,#ecf7a5,#a6c04c)}
+  .sc-note{margin:10px 0 0;font-size:12px;color:#c7c5d8}
   .sc-frame-wrap{margin-top:10px;border:1px solid #55584e;background:#090d0b;min-height:166px}
   .sc-frame-wrap iframe{display:block;width:100%;height:166px;border:0}
   .is-hidden{display:none!important}
 
   .eq-window{display:none;width:540px;max-width:100%;flex:0 0 540px;z-index:4;background:linear-gradient(150deg,#48475f,#29293c);color:#f5f3ff;border:2px solid #aaa9bf;box-shadow:5px 5px 0 #090a09,inset 2px 2px 0 #d1d0df}
-  body.immersive .eq-window.is-open{display:block}
+  body.immersive.source-local .eq-window.is-open{display:block}
   .eq-body{padding:10px}
   .eq-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
   .eq-toolbar button{min-height:36px;padding:4px 10px;border:1px solid #c7c7d4;border-radius:2px;background:linear-gradient(145deg,#e2e2eb,#8d8da3);color:#171722;font-weight:900;font-size:12px}
@@ -107,7 +107,7 @@
   @media(max-width:760px){.controls-row{flex-direction:column;align-items:stretch}.volume-control{max-width:none;justify-content:space-between}.volume-control input{max-width:none}.eq-bands{gap:3px;padding:8px}.eq-band input[type="range"]{height:96px;width:22px}body.immersive .listening,body.immersive .eq-window{flex:1 1 100%;width:100%}}
 </style>
 </head>
-<body>
+<body class="source-local">
 <canvas id="visualizerBg" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
@@ -124,7 +124,6 @@
         <div class="card-head"><h2 id="radio-title">01 / Musikplayer</h2><span class="tag" id="sourceTag">Winamp + MilkDrop</span></div>
         <div class="source-tabs" role="tablist" aria-label="Musikquelle">
           <button class="source-tab" id="tabLocal" type="button" role="tab" aria-selected="true" data-source="local">Lokal</button>
-          <button class="source-tab" id="tabSpotify" type="button" role="tab" aria-selected="false" data-source="spotify">Spotify</button>
           <button class="source-tab" id="tabSoundCloud" type="button" role="tab" aria-selected="false" data-source="soundcloud">SoundCloud</button>
         </div>
         <div class="winamp-shell">
@@ -186,25 +185,9 @@
             <ol class="track-list" id="trackList"></ol>
           </section>
 
-          <section class="spotify-panel is-hidden" id="spotifyPanel">
-            <h3>Spotify Login (Premium)</h3>
-            <p class="spotify-note">Melde dich mit deinem Spotify-Developer-Client an, um den Status zu koppeln. Der EQ greift bei Spotify nicht; der Visualizer läuft im Random-Takt und geht bei Pause in den Standby.</p>
-            <div class="spotify-grid">
-              <label>Spotify Client-ID
-                <input id="spotifyClientId" type="text" placeholder="z. B. 4b8c... (aus Spotify Dashboard)">
-              </label>
-            </div>
-            <div class="spotify-actions">
-              <button class="primary" id="spotifyLoginBtn" type="button">Mit Spotify verbinden</button>
-              <button id="spotifyPlayBtn" type="button">Play (Status)</button>
-              <button id="spotifyPauseBtn" type="button">Pause (Standby)</button>
-              <button id="spotifyLogoutBtn" type="button">Trennen</button>
-            </div>
-          </section>
-
           <section class="sc-panel is-hidden" id="scPanel">
             <h3>SoundCloud Playlist / Track</h3>
-            <p class="sc-note">Link einfügen und laden. Play/Pause steuerst du direkt im SoundCloud-Widget; bei Pause geht der Visualizer in den Standby.</p>
+            <p class="sc-note">Link einfügen und laden. Play/Pause steuerst du im Widget; der Visualizer läuft im ruhigen Wellen-Takt und geht bei Pause in den Standby.</p>
             <div class="sc-grid">
               <label>SoundCloud-Link
                 <input id="scUrlInput" type="url" placeholder="https://soundcloud.com/artist/sets/playlist">
@@ -212,6 +195,8 @@
             </div>
             <div class="sc-actions">
               <button class="primary" id="scLoadBtn" type="button">Playlist laden</button>
+              <button id="scPrevBtn" type="button">|◀ Zurück</button>
+              <button id="scNextBtn" type="button">Weiter ▶|</button>
               <button id="scVisPlayBtn" type="button">Vis: Läuft</button>
               <button id="scVisPauseBtn" type="button">Vis: Standby</button>
               <button id="scClearBtn" type="button">Leeren</button>
@@ -261,7 +246,7 @@
             <button type="button" data-dir="down" aria-label="Runter">▼</button>
             <button type="button" data-dir="right" aria-label="Rechts">▶</button>
           </div>
-          <p class="game-hint" id="gameHint">Pfeiltasten / WASD oder Tasten · Racer: Dauergas an</p>
+          <p class="game-hint" id="gameHint">Pfeiltasten / WASD oder Tasten · Racer: immer mindestens 1 Spur frei</p>
         </div>
       </section>
     </div>
@@ -270,6 +255,7 @@
   <footer class="foot"><span>allesgucci.net</span><span>Lass dir Zeit.</span></footer>
 </div>
 
+<script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 (()=>{
   const baseTracks=[
@@ -288,17 +274,15 @@
         eqWindow=document.getElementById('eqWindow'),eqCloseBtn=document.getElementById('eqCloseBtn'),eqBandsEl=document.getElementById('eqBands'),
         playerWindow=document.getElementById('playerWindow'),canvas=document.getElementById('visualizerBg'),ctx=canvas.getContext('2d'),
         sourceTag=document.getElementById('sourceTag'),deckSourceLabel=document.getElementById('deckSourceLabel'),visFooterMode=document.getElementById('visFooterMode'),
-        localControls=document.getElementById('localControls'),localPanel=document.getElementById('localPanel'),
-        spotifyPanel=document.getElementById('spotifyPanel'),scPanel=document.getElementById('scPanel'),
-        spotifyClientInput=document.getElementById('spotifyClientId'),spotifyLoginBtn=document.getElementById('spotifyLoginBtn'),
-        spotifyPlayBtn=document.getElementById('spotifyPlayBtn'),spotifyPauseBtn=document.getElementById('spotifyPauseBtn'),spotifyLogoutBtn=document.getElementById('spotifyLogoutBtn'),
+        localControls=document.getElementById('localControls'),localPanel=document.getElementById('localPanel'),scPanel=document.getElementById('scPanel'),
         scUrlInput=document.getElementById('scUrlInput'),scLoadBtn=document.getElementById('scLoadBtn'),
+        scPrevBtn=document.getElementById('scPrevBtn'),scNextBtn=document.getElementById('scNextBtn'),
         scVisPlayBtn=document.getElementById('scVisPlayBtn'),scVisPauseBtn=document.getElementById('scVisPauseBtn'),
         scClearBtn=document.getElementById('scClearBtn'),scFrame=document.getElementById('scFrame');
 
   const fbCanvas=document.createElement('canvas'),fbCtx=fbCanvas.getContext('2d');
   let idx=0,stopReq=false,visOn=false,audioCtx=null,analyser=null,filters=[],raf=null,t=0;
-  let sourceMode='local',spotifyConnected=false,spotifyPlaying=false,scPlaying=false;
+  let sourceMode='local',scPlaying=false,scWidget=null;
   const particles=Array.from({length:140},()=>({a:Math.random()*Math.PI*2,r:Math.random(),s:.002+Math.random()*.006,hue:Math.random()*360}));
 
   const fmt=v=>{if(!Number.isFinite(v)||v<0)return'--:--';const n=Math.floor(v);return`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`};
@@ -419,7 +403,6 @@
 
   function isPlaybackActive(){
     if(sourceMode==='local')return !audio.paused&&!audio.ended;
-    if(sourceMode==='spotify')return spotifyPlaying;
     return scPlaying;
   }
   function syncVisState(){
@@ -430,80 +413,87 @@
     const active=isPlaybackActive();
     if(sourceMode==='local'){
       visFooterMode.textContent=active?'AUDIO-REAKTIV':'STANDBY (PAUSE)';
-    }else if(sourceMode==='spotify'){
-      visFooterMode.textContent=active?'RANDOM-TAKT':'STANDBY (PAUSE)';
     }else{
-      visFooterMode.textContent=active?'RANDOM-TAKT (WIDGET)':'STANDBY (PAUSE)';
+      visFooterMode.textContent=active?'WELLEN-TAKT (SC)':'STANDBY (PAUSE)';
     }
     if(!raf)raf=requestAnimationFrame(drawMilkDrop);
   }
 
+  function setEqOpen(open){
+    eqWindow.classList.toggle('is-open',open);
+    eqToggleBtn.setAttribute('aria-pressed',String(open));
+  }
+
   function setSourceMode(mode){
     sourceMode=mode;
-    const isLocal=mode==='local',isSpot=mode==='spotify',isSc=mode==='soundcloud';
+    const isLocal=mode==='local';
+    document.body.classList.toggle('source-local',isLocal);
+    document.body.classList.toggle('source-soundcloud',!isLocal);
     document.getElementById('tabLocal').setAttribute('aria-selected',String(isLocal));
-    document.getElementById('tabSpotify').setAttribute('aria-selected',String(isSpot));
-    document.getElementById('tabSoundCloud').setAttribute('aria-selected',String(isSc));
+    document.getElementById('tabSoundCloud').setAttribute('aria-selected',String(!isLocal));
     localControls.classList.toggle('is-hidden',!isLocal);
     localPanel.classList.toggle('is-hidden',!isLocal);
-    spotifyPanel.classList.toggle('is-hidden',!isSpot);
-    scPanel.classList.toggle('is-hidden',!isSc);
+    scPanel.classList.toggle('is-hidden',isLocal);
     if(isLocal){
       sourceTag.textContent='Winamp + MilkDrop';deckSourceLabel.textContent='LOKAL-DECK';
       titleEl.textContent=tracks[idx].title;syncProg();setStatus(!audio.paused&&!audio.ended?'SPIELT':'BEREIT');
       hintEl.textContent='Eigene Songs bleiben nur bis zum Schließen der Seite im Speicher.';
-    }else if(isSpot){
-      audio.pause();
-      sourceTag.textContent='Spotify + Standby Vis';deckSourceLabel.textContent='SPOTIFY-DECK';
-      titleEl.textContent=spotifyConnected?'Spotify Verbunden':'Spotify Login';clockEl.textContent='PREMIUM';
-      setStatus(spotifyPlaying?'SPIELT':'PAUSIERT');
-      hintEl.textContent='Spotify-Modus: Visualizer läuft im Random-Takt und geht bei Pause in den Standby.';
+      if(document.body.classList.contains('immersive'))setEqOpen(true);
     }else{
       audio.pause();
-      sourceTag.textContent='SoundCloud + Standby Vis';deckSourceLabel.textContent='SOUNDCLOUD-DECK';
+      if(scWidget){try{scWidget.pause();}catch{}}
+      scPlaying=false;
+      sourceTag.textContent='SoundCloud + Wellen Vis';deckSourceLabel.textContent='SOUNDCLOUD-DECK';
       titleEl.textContent='SoundCloud Widget';clockEl.textContent='EMBED';
-      setStatus(scPlaying?'SPIELT':'PAUSIERT');
-      hintEl.textContent='SoundCloud-Modus: Play/Pause im Widget nutzen; Vis-Tasten als Fallback.';
+      setStatus('BEREIT');
+      hintEl.textContent='SoundCloud-Modus: Kein EQ im Vollbild. Starte im Widget für den Wellen-Takt.';
+      setEqOpen(false);
     }
     syncVisState();
   }
   document.getElementById('tabLocal').onclick=()=>setSourceMode('local');
-  document.getElementById('tabSpotify').onclick=()=>setSourceMode('spotify');
   document.getElementById('tabSoundCloud').onclick=()=>setSourceMode('soundcloud');
 
-  spotifyLoginBtn.onclick=()=>{
-    const cid=spotifyClientInput.value.trim();
-    if(!cid){hintEl.textContent='Bitte zuerst eine Spotify Client-ID eintragen.';return;}
-    spotifyConnected=true;spotifyPlaying=true;
-    titleEl.textContent='Spotify Session Aktiv';setStatus('SPIELT');
-    hintEl.textContent='Hinweis: Für echten OAuth-Redirect auf GitHub Pages die Redirect-URI im Spotify Dashboard hinterlegen.';
-    syncVisState();
-  };
-  spotifyPlayBtn.onclick=()=>{spotifyPlaying=true;setStatus('SPIELT');syncVisState();};
-  spotifyPauseBtn.onclick=()=>{spotifyPlaying=false;setStatus('PAUSIERT');syncVisState();};
-  spotifyLogoutBtn.onclick=()=>{spotifyConnected=false;spotifyPlaying=false;titleEl.textContent='Spotify Login';setStatus('BEREIT');syncVisState();};
+  function bindSoundCloudWidget(){
+    if(!window.SC||!window.SC.Widget)return;
+    scWidget=window.SC.Widget(scFrame);
+    scWidget.bind(window.SC.Widget.Events.PLAY,()=>{
+      scPlaying=true;
+      if(sourceMode==='soundcloud')setStatus('SPIELT');
+      syncVisState();
+    });
+    scWidget.bind(window.SC.Widget.Events.PAUSE,()=>{
+      scPlaying=false;
+      if(sourceMode==='soundcloud')setStatus('PAUSIERT');
+      syncVisState();
+    });
+    scWidget.bind(window.SC.Widget.Events.FINISH,()=>{
+      scPlaying=false;
+      if(sourceMode==='soundcloud')setStatus('BEREIT');
+      syncVisState();
+    });
+  }
 
   scLoadBtn.onclick=()=>{
     const raw=scUrlInput.value.trim();
     if(!/^https?:\/\/(www\.|m\.)?soundcloud\.com\//i.test(raw)){
       hintEl.textContent='Bitte einen gültigen soundcloud.com-Link einfügen.';return;
     }
+    scPlaying=false;
     scFrame.src=`https://w.soundcloud.com/player/?url=${encodeURIComponent(raw)}&auto_play=false&visual=false&color=%23d75631`;
     titleEl.textContent='SoundCloud Geladen';setStatus('BEREIT');
-    hintEl.textContent='Playlist geladen. Starte im Widget – falls der Vis nicht automatisch folgt, nutze Vis: Läuft/Standby.';
+    hintEl.textContent='Playlist geladen (Visualizer wartet auf Play). Falls nötig, Vis: Läuft/Standby nutzen.';
+    scFrame.addEventListener('load',bindSoundCloudWidget,{once:true});
+    syncVisState();
   };
-  scVisPlayBtn.onclick=()=>{scPlaying=true;setStatus('SPIELT');syncVisState();};
-  scVisPauseBtn.onclick=()=>{scPlaying=false;setStatus('PAUSIERT');syncVisState();};
-  scClearBtn.onclick=()=>{scUrlInput.value='';scFrame.src='about:blank';scPlaying=false;titleEl.textContent='SoundCloud Widget';setStatus('BEREIT');syncVisState();};
-
-  window.addEventListener('message',e=>{
-    if(e.source!==scFrame.contentWindow)return;
-    let data=e.data;
-    if(typeof data==='string'){try{data=JSON.parse(data);}catch{return;}}
-    if(!data||typeof data.method!=='string')return;
-    if(data.method==='play'||data.method==='ready'){scPlaying=true;if(sourceMode==='soundcloud')setStatus('SPIELT');syncVisState();}
-    if(data.method==='pause'||data.method==='finish'){scPlaying=false;if(sourceMode==='soundcloud')setStatus('PAUSIERT');syncVisState();}
-  });
+  scPrevBtn.onclick=()=>{if(scWidget)try{scWidget.prev();}catch{}};
+  scNextBtn.onclick=()=>{if(scWidget)try{scWidget.next();}catch{}};
+  scVisPlayBtn.onclick=()=>{scPlaying=true;if(sourceMode==='soundcloud')setStatus('SPIELT');syncVisState();};
+  scVisPauseBtn.onclick=()=>{scPlaying=false;if(sourceMode==='soundcloud')setStatus('PAUSIERT');syncVisState();};
+  scClearBtn.onclick=()=>{
+    scUrlInput.value='';scFrame.src='about:blank';scPlaying=false;scWidget=null;
+    titleEl.textContent='SoundCloud Widget';setStatus('BEREIT');syncVisState();
+  };
 
   function resize(){
     const dpr=Math.min(window.devicePixelRatio||1,2);
@@ -525,48 +515,54 @@
         bass=0;for(let i=0;i<16;i++)bass+=freq[i];bass=(bass/(16*255))||0.15;
         treble=0;for(let i=40;i<120;i++)treble+=freq[i];treble=(treble/(80*255))||0.1;
       }else{
-        bass=0.25+0.25*Math.sin(t*2.1)+0.15*Math.random();
-        treble=0.2+0.2*Math.cos(t*3.7)+0.15*Math.random();
-        for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*.08+t*4)*(18+bass*50);
+        // Natürlicher Wellen-Takt ohne Dauer-Clippen
+        const beat=Math.pow(Math.max(0,Math.sin(t*2.4)),4);
+        const swell=0.5+0.5*Math.sin(t*0.75);
+        bass=0.08+swell*0.18+beat*0.24;
+        treble=0.06+0.12*Math.cos(t*1.6)+beat*0.12;
+        for(let i=0;i<wave.length;i++){
+          const env=0.35+0.65*Math.sin((i/wave.length)*Math.PI);
+          wave[i]=128+Math.sin(i*0.09+t*5.2)*env*(12+bass*58);
+        }
       }
     }else{
       bass=0.03+0.02*Math.sin(t*1.2);
       treble=0.02+0.015*Math.cos(t*0.9);
-      for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*.05+t*1.5)*4;
+      for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*0.05+t*1.5)*4;
     }
-    t+=active?(0.014+bass*0.035):0.004;
+    t+=active?(sourceMode==='local'?(0.014+bass*0.035):0.016):0.004;
     const mode=visMode.value;
     fbCtx.clearRect(0,0,fbCanvas.width,fbCanvas.height);fbCtx.drawImage(canvas,0,0,fbCanvas.width,fbCanvas.height);
-    ctx.save();ctx.globalAlpha=active?0.92:0.96;ctx.translate(cx,cy);ctx.rotate(active?((mode==='vortex'?0.018:-0.008)+bass*0.02):0.002);
-    const scale=active?(1.02+bass*0.045):1.003;ctx.scale(scale,scale);ctx.drawImage(fbCanvas,-cx,-cy,w,h);ctx.restore();
+    ctx.save();ctx.globalAlpha=active?0.92:0.96;ctx.translate(cx,cy);ctx.rotate(active?((mode==='vortex'?0.016:-0.007)+bass*0.016):0.002);
+    const scale=active?(1.015+bass*0.032):1.003;ctx.scale(scale,scale);ctx.drawImage(fbCanvas,-cx,-cy,w,h);ctx.restore();
     ctx.fillStyle=active?'rgba(0,0,0,0.14)':'rgba(0,0,0,0.08)';ctx.fillRect(0,0,w,h);
     if(mode==='vortex'||mode==='plasma'){
       for(const p of particles){
-        p.a+=p.s*(active?(0.6+bass*3.2):0.18);
-        p.r+=(active?(0.0018+treble*0.008):0.0004);
+        p.a+=p.s*(active?(0.45+bass*2.1):0.18);
+        p.r+=(active?(0.0014+treble*0.005):0.0004);
         if(p.r>1.15){p.r=0.02;p.a=Math.random()*Math.PI*2;}
         const dist=p.r*Math.hypot(cx,cy),
-              drift=active?35:8,
-              x=cx+Math.cos(p.a)*dist+(mode==='plasma'?Math.sin(t*3+p.r*12)*drift:0),
-              y=cy+Math.sin(p.a)*dist+(mode==='plasma'?Math.cos(t*2+p.a*4)*drift:0);
-        const alpha=active?(0.35+p.r*0.55):(0.12+p.r*0.18);
-        ctx.fillStyle=`hsla(${(p.hue+t*(active?45:12)+bass*120)%360},${active?95:45}%,${active?(52+bass*28):42}%,${alpha})`;
-        ctx.beginPath();ctx.arc(x,y,(active?(1.5+bass*6*p.r):(1+p.r*2)),0,Math.PI*2);ctx.fill();
+              drift=active?24:8,
+              x=cx+Math.cos(p.a)*dist+(mode==='plasma'?Math.sin(t*2.6+p.r*10)*drift:0),
+              y=cy+Math.sin(p.a)*dist+(mode==='plasma'?Math.cos(t*1.9+p.a*4)*drift:0);
+        const alpha=active?(0.28+p.r*0.48):(0.12+p.r*0.18);
+        ctx.fillStyle=`hsla(${(p.hue+t*(active?38:12)+bass*90)%360},${active?88:45}%,${active?(50+bass*22):42}%,${alpha})`;
+        ctx.beginPath();ctx.arc(x,y,(active?(1.4+bass*4.5*p.r):(1+p.r*2)),0,Math.PI*2);ctx.fill();
       }
     }
     if(mode==='tunnel'){
       for(let r=1;r<=10;r++){
-        const rad=((r*0.1+t*(active?0.25:0.06))%1)*Math.hypot(cx,cy);
-        ctx.strokeStyle=`hsla(${(t*(active?70:20)+r*28)%360},${active?90:40}%,${active?60:45}%,${active?(0.22+bass*0.45):0.12})`;
-        ctx.lineWidth=active?(1.5+bass*4):1;ctx.beginPath();
-        for(let i=0;i<=64;i++){const a=(i/64)*Math.PI*2,warp=Math.sin(a*6+t*4)*(active?bass*26:3),x=cx+Math.cos(a)*(rad+warp),y=cy+Math.sin(a)*(rad+warp);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+        const rad=((r*0.1+t*(active?0.22:0.06))%1)*Math.hypot(cx,cy);
+        ctx.strokeStyle=`hsla(${(t*(active?60:20)+r*28)%360},${active?85:40}%,${active?58:45}%,${active?(0.2+bass*0.38):0.12})`;
+        ctx.lineWidth=active?(1.4+bass*3.2):1;ctx.beginPath();
+        for(let i=0;i<=64;i++){const a=(i/64)*Math.PI*2,warp=Math.sin(a*6+t*3.6)*(active?bass*20:3),x=cx+Math.cos(a)*(rad+warp),y=cy+Math.sin(a)*(rad+warp);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
         ctx.closePath();ctx.stroke();
       }
     }
-    const ringBase=Math.min(w,h)*(mode==='scope'?0.26:0.14)*(active?(0.85+bass*0.35):0.96);
-    ctx.strokeStyle=`hsla(${(t*(active?90:25))%360},${active?100:40}%,${active?70:55}%,${active?(mode==='scope'?0.92:0.55):0.25})`;
-    ctx.lineWidth=active?(mode==='scope'?3.5:2):1.2;ctx.beginPath();
-    for(let i=0;i<=wave.length;i++){const a=(i/wave.length)*Math.PI*2,v=(wave[i%wave.length]-128)/128,rad=ringBase+v*(active?(mode==='scope'?150:70):12),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    const ringBase=Math.min(w,h)*(mode==='scope'?0.25:0.14)*(active?(0.88+bass*0.28):0.96);
+    ctx.strokeStyle=`hsla(${(t*(active?75:25))%360},${active?92:40}%,${active?66:55}%,${active?(mode==='scope'?0.88:0.52):0.25})`;
+    ctx.lineWidth=active?(mode==='scope'?3:1.9):1.2;ctx.beginPath();
+    for(let i=0;i<=wave.length;i++){const a=(i/wave.length)*Math.PI*2,v=(wave[i%wave.length]-128)/128,rad=ringBase+v*(active?(mode==='scope'?125:58):12),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
     ctx.closePath();ctx.stroke();
     raf=requestAnimationFrame(drawMilkDrop);
   }
@@ -580,10 +576,6 @@
   };
   visMode.onchange=()=>syncVisState();
 
-  function setEqOpen(open){
-    eqWindow.classList.toggle('is-open',open);
-    eqToggleBtn.setAttribute('aria-pressed',String(open));
-  }
   eqToggleBtn.onclick=e=>{e.stopPropagation();setEqOpen(!eqWindow.classList.contains('is-open'));};
   eqCloseBtn.onclick=e=>{e.stopPropagation();setEqOpen(false);};
 
@@ -597,7 +589,7 @@
     const on=!document.body.classList.contains('immersive');
     document.body.classList.toggle('immersive',on);fsBtn.setAttribute('aria-pressed',String(on));
     fsBtn.textContent=on?'Zurück':'Vollbild';resetFreeDrag();
-    if(on){setEqOpen(true);window.scrollTo({top:0,behavior:'instant'});}
+    if(on){setEqOpen(sourceMode==='local');window.scrollTo({top:0,behavior:'instant'});}
   };
 
   function makeDraggable(handle,win){
