@@ -17,7 +17,10 @@
   .status{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--acid);border:1px solid var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--acid),transparent 70%)}
   .hero{padding:34px 0 24px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:end}.eyebrow{font-size:12px;color:var(--accent);font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}.hero h1{font-family:Arial,sans-serif;font-size:clamp(36px,6vw,64px);line-height:.98;letter-spacing:-.055em;margin:0;max-width:720px}.hero h1 span{color:var(--accent)}.hero-note{border-left:3px solid var(--accent);padding:4px 0 4px 15px;color:var(--muted);font-size:14px;max-width:310px}
   .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(310px,.8fr);gap:20px;align-items:start}.card{background:var(--paper);border:2px solid var(--ink);box-shadow:var(--shadow);border-radius:var(--radius)}.card-head{padding:14px 16px;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px}.card-head h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:0}.tag{font-size:10px;line-height:1.4;padding:3px 7px;border:1px solid var(--ink);background:var(--acid);color:#20221b;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}.listening{overflow:hidden}
-  .arcade{overflow:hidden}.game-tabs{display:flex;gap:6px;padding:10px 16px 0;border-bottom:2px solid var(--ink);background:color-mix(in srgb,var(--bg),transparent 35%)}.game-tab{border:2px solid var(--ink);border-bottom:none;border-radius:4px 4px 0 0;background:var(--bg);color:var(--ink);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;padding:7px 10px}.game-tab[aria-selected="true"]{background:var(--acid);color:#20221b}
+  .source-tabs,.game-tabs{display:flex;gap:6px;padding:10px 16px 0;border-bottom:2px solid var(--ink);background:color-mix(in srgb,var(--bg),transparent 35%)}
+  .source-tab,.game-tab{border:2px solid var(--ink);border-bottom:none;border-radius:4px 4px 0 0;background:var(--bg);color:var(--ink);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;padding:7px 10px}
+  .source-tab[aria-selected="true"],.game-tab[aria-selected="true"]{background:var(--acid);color:#20221b}
+  .arcade{overflow:hidden}
   .game-body{padding:16px}.game-screen{background:var(--screen);border:2px solid var(--ink);padding:12px;color:var(--screen-ink)}.game-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px}.score{color:#fff;font-size:14px;font-weight:900}.canvas-wrap{width:min(100%,320px);margin:auto;background:#182220;border:1px solid #65776c;line-height:0}.canvas-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:pan-y}.game-controls{display:flex;gap:8px;margin-top:13px}.game-controls .btn{flex:1}.dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,42px);gap:5px;justify-content:center;margin-top:13px}.dpad button{border:1.5px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink);font-weight:900;min-width:46px;min-height:42px}.dpad button[data-dir=up]{grid-column:2}.dpad button[data-dir=left]{grid-column:1;grid-row:2}.dpad button[data-dir=down]{grid-column:2;grid-row:2}.dpad button[data-dir=right]{grid-column:3;grid-row:2}.game-hint{text-align:center;font-size:11px;color:var(--muted);margin:9px 0 0}
   .ticker{margin-top:22px;border:2px solid var(--ink);background:var(--acid);color:#20221b;box-shadow:var(--shadow);padding:10px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.06em}.ticker strong{font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;padding:22px 2px 0}
   .btn{min-height:42px;border:2px solid var(--ink);border-radius:3px;background:var(--accent);color:#fff;font-weight:900;padding:8px 13px;box-shadow:2px 2px 0 var(--ink);text-transform:uppercase;letter-spacing:.04em;font-size:12px}.btn.secondary{background:var(--paper);color:var(--ink)}
@@ -69,7 +72,16 @@
   .track-row time{font-variant-numeric:tabular-nums;white-space:nowrap}
   .player-hint{margin:10px 2px 2px;color:#f1eff8;font-size:14px}
 
-  /* Equalizer-Fenster: feste Größe, kein Aufblähen des Players */
+  .spotify-panel{margin-top:11px;padding:12px;border:1px solid #a3a3b7;background:#11111a;color:#f5f3ff}
+  .spotify-panel h3{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#d8ed74}
+  .spotify-grid{display:grid;gap:8px;margin-top:10px}
+  .spotify-grid input{width:100%;min-height:40px;padding:6px 10px;border:1px solid #85859e;border-radius:2px;background:#1d1d2b;color:#fff}
+  .spotify-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .spotify-actions button{min-height:40px;padding:6px 12px;border:1px solid #c7c7d4;border-radius:2px;background:linear-gradient(145deg,#e2e2eb,#8d8da3);color:#171722;font-weight:900;font-size:12px}
+  .spotify-actions .primary{background:linear-gradient(145deg,#ecf7a5,#a6c04c)}
+  .spotify-note{margin:10px 0 0;font-size:12px;color:#c7c5d8}
+  .is-hidden{display:none!important}
+
   .eq-window{display:none;width:540px;max-width:100%;flex:0 0 540px;z-index:4;background:linear-gradient(150deg,#48475f,#29293c);color:#f5f3ff;border:2px solid #aaa9bf;box-shadow:5px 5px 0 #090a09,inset 2px 2px 0 #d1d0df}
   body.immersive .eq-window.is-open{display:block}
   .eq-body{padding:10px}
@@ -104,7 +116,11 @@
     </section>
     <div class="grid">
       <section class="card listening" id="playerWindow" aria-labelledby="radio-title">
-        <div class="card-head"><h2 id="radio-title">01 / Musikplayer</h2><span class="tag">Winamp + MilkDrop</span></div>
+        <div class="card-head"><h2 id="radio-title">01 / Musikplayer</h2><span class="tag" id="sourceTag">Winamp + MilkDrop</span></div>
+        <div class="source-tabs" role="tablist" aria-label="Musikquelle">
+          <button class="source-tab" id="tabLocal" type="button" role="tab" aria-selected="true" data-source="local">Lokal</button>
+          <button class="source-tab" id="tabSpotify" type="button" role="tab" aria-selected="false" data-source="spotify">Spotify</button>
+        </div>
         <div class="winamp-shell">
           <div class="winamp-titlebar" id="playerDragHandle">
             <span class="winamp-mark" aria-hidden="true">♪</span>
@@ -113,27 +129,31 @@
             <button class="window-button" id="fullscreenBtn" type="button" aria-pressed="false">Vollbild</button>
           </div>
           <div class="winamp-display">
-            <div class="display-topline"><span id="playerStatus" role="status" aria-live="polite">BEREIT</span><span>HINTERGRUND-DECK</span></div>
+            <div class="display-topline"><span id="playerStatus" role="status" aria-live="polite">BEREIT</span><span id="deckSourceLabel">LOKAL-DECK</span></div>
             <div class="display-track">
               <strong id="currentTitle">XXL Emo</strong>
               <span class="display-clock" id="trackClock">00:00 / --:--</span>
             </div>
-            <div class="display-footer"><span>FEEDBACK &amp; PARTIKEL</span><span>SCHWARZ WENN AUS</span></div>
+            <div class="display-footer"><span id="visFooterMode">AUDIO-REAKTIV</span><span>SCHWARZ WENN AUS</span></div>
           </div>
-          <div class="progress-row">
-            <span id="elapsedTime">00:00</span>
-            <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Wiedergabeposition">
-            <span id="durationTime">--:--</span>
-          </div>
-          <div class="controls-row">
-            <div class="transport-controls">
-              <button class="transport-button" id="previousTrack" type="button" aria-label="Vorheriger Titel">|◀</button>
-              <button class="transport-button play-button" id="playPause" type="button" aria-label="Wiedergabe starten">▶</button>
-              <button class="transport-button" id="stopTrack" type="button" aria-label="Wiedergabe stoppen">■</button>
-              <button class="transport-button" id="nextTrack" type="button" aria-label="Nächster Titel">▶|</button>
+
+          <div id="localControls">
+            <div class="progress-row">
+              <span id="elapsedTime">00:00</span>
+              <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Wiedergabeposition">
+              <span id="durationTime">--:--</span>
             </div>
-            <label class="volume-control" for="volumeControl"><span>Lautstärke</span><input id="volumeControl" type="range" min="0" max="1" value="0.72" step="0.01"></label>
+            <div class="controls-row">
+              <div class="transport-controls">
+                <button class="transport-button" id="previousTrack" type="button" aria-label="Vorheriger Titel">|◀</button>
+                <button class="transport-button play-button" id="playPause" type="button" aria-label="Wiedergabe starten">▶</button>
+                <button class="transport-button" id="stopTrack" type="button" aria-label="Wiedergabe stoppen">■</button>
+                <button class="transport-button" id="nextTrack" type="button" aria-label="Nächster Titel">▶|</button>
+              </div>
+              <label class="volume-control" for="volumeControl"><span>Lautstärke</span><input id="volumeControl" type="range" min="0" max="1" value="0.72" step="0.01"></label>
+            </div>
           </div>
+
           <div class="visualizer-controls">
             <button class="visualizer-toggle" id="visualizerToggle" type="button" aria-pressed="false">Visualisierer: Aus</button>
             <label class="mode-control" for="visualizerMode">Preset
@@ -145,7 +165,8 @@
               </select>
             </label>
           </div>
-          <section class="playlist-panel">
+
+          <section class="playlist-panel" id="localPanel">
             <div class="playlist-heading"><h3>Wiedergabeliste</h3><span>4 TITEL</span></div>
             <ol class="track-list" id="trackList">
               <li><button class="track-row is-current" type="button" data-track-index="0" aria-current="true"><span>01</span><strong>XXL Emo</strong><time data-dur="0">--:--</time></button></li>
@@ -154,7 +175,24 @@
               <li><button class="track-row" type="button" data-track-index="3" aria-current="false"><span>04</span><strong>Rollin'</strong><time data-dur="3">--:--</time></button></li>
             </ol>
           </section>
-          <p class="player-hint" id="playerHint">Im Vollbild kannst du Player und Equalizer verschieben.</p>
+
+          <section class="spotify-panel is-hidden" id="spotifyPanel">
+            <h3>Spotify Login (Premium)</h3>
+            <p class="spotify-note">Melde dich mit deinem Spotify-Developer-Client an, um den Status zu koppeln. Der EQ greift bei Spotify nicht; der Visualizer läuft im Random-Takt und pausiert bei Pause.</p>
+            <div class="spotify-grid">
+              <label>Spotify Client-ID
+                <input id="spotifyClientId" type="text" placeholder="z. B. 4b8c... (aus Spotify Dashboard)">
+              </label>
+            </div>
+            <div class="spotify-actions">
+              <button class="primary" id="spotifyLoginBtn" type="button">Mit Spotify verbinden</button>
+              <button id="spotifyPlayBtn" type="button">Play (Status)</button>
+              <button id="spotifyPauseBtn" type="button">Pause (Stoppt Vis)</button>
+              <button id="spotifyLogoutBtn" type="button">Trennen</button>
+            </div>
+          </section>
+
+          <p class="player-hint" id="playerHint">Im Lokal-Tab: Vollbild + EQ. Im Spotify-Tab: Random-Visualizer mit Pause-Sync.</p>
           <audio id="audioPlayer" preload="metadata" src="xxl_emo.mp3"></audio>
         </div>
       </section>
@@ -219,10 +257,15 @@
         visToggle=document.getElementById('visualizerToggle'),visMode=document.getElementById('visualizerMode'),
         fsBtn=document.getElementById('fullscreenBtn'),eqToggleBtn=document.getElementById('eqToggleBtn'),
         eqWindow=document.getElementById('eqWindow'),eqCloseBtn=document.getElementById('eqCloseBtn'),eqBandsEl=document.getElementById('eqBands'),
-        playerWindow=document.getElementById('playerWindow'),canvas=document.getElementById('visualizerBg'),ctx=canvas.getContext('2d');
+        playerWindow=document.getElementById('playerWindow'),canvas=document.getElementById('visualizerBg'),ctx=canvas.getContext('2d'),
+        sourceTag=document.getElementById('sourceTag'),deckSourceLabel=document.getElementById('deckSourceLabel'),visFooterMode=document.getElementById('visFooterMode'),
+        localControls=document.getElementById('localControls'),localPanel=document.getElementById('localPanel'),spotifyPanel=document.getElementById('spotifyPanel'),
+        spotifyClientInput=document.getElementById('spotifyClientId'),spotifyLoginBtn=document.getElementById('spotifyLoginBtn'),
+        spotifyPlayBtn=document.getElementById('spotifyPlayBtn'),spotifyPauseBtn=document.getElementById('spotifyPauseBtn'),spotifyLogoutBtn=document.getElementById('spotifyLogoutBtn');
 
   const fbCanvas=document.createElement('canvas'),fbCtx=fbCanvas.getContext('2d');
   let idx=0,stopReq=false,visOn=false,audioCtx=null,analyser=null,filters=[],raf=null,t=0;
+  let sourceMode='local',spotifyConnected=false,spotifyPlaying=false;
   const particles=Array.from({length:140},()=>({a:Math.random()*Math.PI*2,r:Math.random(),s:.002+Math.random()*.006,hue:Math.random()*360}));
 
   const fmt=v=>{if(!Number.isFinite(v)||v<0)return'--:--';const n=Math.floor(v);return`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`};
@@ -259,9 +302,9 @@
 
   function selectTrack(i,auto=false){
     idx=(i+tracks.length)%tracks.length;const tr=tracks[idx];stopReq=false;audio.pause();audio.src=encodeURI(tr.src);audio.load();
-    titleEl.textContent=tr.title;
+    if(sourceMode==='local')titleEl.textContent=tr.title;
     listEl.querySelectorAll('[data-track-index]').forEach(b=>{const a=Number(b.dataset.trackIndex)===idx;b.classList.toggle('is-current',a);b.setAttribute('aria-current',String(a));});
-    setStatus('BEREIT');syncBtn();syncProg();if(auto)playNow();
+    if(sourceMode==='local')setStatus('BEREIT');syncBtn();syncProg();if(auto&&sourceMode==='local')playNow();
   }
   function ensureAudio(){
     if(analyser)return true;
@@ -278,15 +321,65 @@
   }
   document.getElementById('previousTrack').onclick=()=>selectTrack(idx-1,!audio.paused);
   document.getElementById('nextTrack').onclick=()=>selectTrack(idx+1,!audio.paused);
-  document.getElementById('stopTrack').onclick=()=>{stopReq=true;audio.pause();audio.currentTime=0;syncProg();setStatus('GESTOPPT');syncBtn();};
+  document.getElementById('stopTrack').onclick=()=>{stopReq=true;audio.pause();audio.currentTime=0;syncProg();setStatus('GESTOPPT');syncBtn();syncVisLoop();};
   playPause.onclick=()=>audio.paused?playNow():audio.pause();
   listEl.onclick=e=>{const b=e.target.closest('[data-track-index]');if(b)selectTrack(Number(b.dataset.trackIndex),true);};
-  audio.addEventListener('play',()=>{stopReq=false;setStatus('SPIELT');syncBtn();});
-  audio.addEventListener('pause',()=>{syncBtn();if(stopReq)setStatus('GESTOPPT');else if(audio.currentTime>0&&!audio.ended)setStatus('PAUSIERT');else if(!audio.ended)setStatus('BEREIT');});
+  audio.addEventListener('play',()=>{stopReq=false;setStatus('SPIELT');syncBtn();syncVisLoop();});
+  audio.addEventListener('pause',()=>{syncBtn();if(stopReq)setStatus('GESTOPPT');else if(audio.currentTime>0&&!audio.ended)setStatus('PAUSIERT');else if(!audio.ended)setStatus('BEREIT');syncVisLoop();});
   audio.addEventListener('ended',()=>selectTrack(idx+1,true));
   audio.addEventListener('timeupdate',syncProg);audio.addEventListener('loadedmetadata',syncProg);audio.addEventListener('durationchange',syncProg);
   seekBar.oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seekBar.value);};
   volEl.oninput=()=>{audio.volume=Number(volEl.value);};audio.volume=Number(volEl.value);
+
+  function shouldVisRun(){
+    if(!visOn)return false;
+    if(sourceMode==='local')return !audio.paused&&!audio.ended;
+    return spotifyPlaying;
+  }
+  function syncVisLoop(){
+    if(shouldVisRun()){if(!raf)raf=requestAnimationFrame(drawMilkDrop);}
+    else if(raf){cancelAnimationFrame(raf);raf=null;}
+  }
+
+  function setSourceMode(mode){
+    sourceMode=mode;
+    const isSpot=mode==='spotify';
+    document.getElementById('tabLocal').setAttribute('aria-selected',String(!isSpot));
+    document.getElementById('tabSpotify').setAttribute('aria-selected',String(isSpot));
+    localControls.classList.toggle('is-hidden',isSpot);
+    localPanel.classList.toggle('is-hidden',isSpot);
+    spotifyPanel.classList.toggle('is-hidden',!isSpot);
+    sourceTag.textContent=isSpot?'Spotify + Random Vis':'Winamp + MilkDrop';
+    deckSourceLabel.textContent=isSpot?'SPOTIFY-DECK':'LOKAL-DECK';
+    visFooterMode.textContent=isSpot?'RANDOM-TAKT (PAUSE-SYNC)':'AUDIO-REAKTIV';
+    if(isSpot){
+      audio.pause();
+      titleEl.textContent=spotifyConnected?'Spotify Verbunden':'Spotify Login';
+      clockEl.textContent='PREMIUM';
+      setStatus(spotifyPlaying?'SPIELT':'PAUSIERT');
+      hintEl.textContent='Spotify-Modus: Visualizer läuft zufällig und pausiert bei Pause.';
+    }else{
+      titleEl.textContent=tracks[idx].title;
+      syncProg();
+      setStatus(!audio.paused&&!audio.ended?'SPIELT':'BEREIT');
+      hintEl.textContent='Im Vollbild kannst du Player und Equalizer verschieben.';
+    }
+    syncVisLoop();
+  }
+  document.getElementById('tabLocal').onclick=()=>setSourceMode('local');
+  document.getElementById('tabSpotify').onclick=()=>setSourceMode('spotify');
+
+  spotifyLoginBtn.onclick=()=>{
+    const cid=spotifyClientInput.value.trim();
+    if(!cid){hintEl.textContent='Bitte zuerst eine Spotify Client-ID eintragen.';return;}
+    spotifyConnected=true;spotifyPlaying=true;
+    titleEl.textContent='Spotify Session Aktiv';setStatus('SPIELT');
+    hintEl.textContent='Hinweis: Für echten OAuth-Redirect auf GitHub Pages die Redirect-URI im Spotify Dashboard hinterlegen.';
+    syncVisLoop();
+  };
+  spotifyPlayBtn.onclick=()=>{spotifyPlaying=true;setStatus('SPIELT');syncVisLoop();};
+  spotifyPauseBtn.onclick=()=>{spotifyPlaying=false;setStatus('PAUSIERT');syncVisLoop();};
+  spotifyLogoutBtn.onclick=()=>{spotifyConnected=false;spotifyPlaying=false;titleEl.textContent='Spotify Login';setStatus('BEREIT');syncVisLoop();};
 
   function resize(){
     const dpr=Math.min(window.devicePixelRatio||1,2);
@@ -297,13 +390,19 @@
   window.addEventListener('resize',resize);resize();
 
   function drawMilkDrop(){
-    raf=null;if(!visOn)return;
+    raf=null;if(!shouldVisRun())return;
     const w=window.innerWidth,h=window.innerHeight,cx=w/2,cy=h/2;
     const freq=new Uint8Array(analyser?analyser.frequencyBinCount:128);const wave=new Uint8Array(analyser?analyser.fftSize:256);
-    if(analyser){analyser.getByteFrequencyData(freq);analyser.getByteTimeDomainData(wave);}
-    else{for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*.08+t*4)*14;}
-    let bass=0;for(let i=0;i<16;i++)bass+=freq[i];bass=(bass/(16*255))||0.15;
-    let treble=0;for(let i=40;i<120;i++)treble+=freq[i];treble=(treble/(80*255))||0.1;
+    let bass=0.18,treble=0.15;
+    if(sourceMode==='local'&&analyser){
+      analyser.getByteFrequencyData(freq);analyser.getByteTimeDomainData(wave);
+      bass=0;for(let i=0;i<16;i++)bass+=freq[i];bass=(bass/(16*255))||0.15;
+      treble=0;for(let i=40;i<120;i++)treble+=freq[i];treble=(treble/(80*255))||0.1;
+    }else{
+      bass=0.25+0.25*Math.sin(t*2.1)+0.15*Math.random();
+      treble=0.2+0.2*Math.cos(t*3.7)+0.15*Math.random();
+      for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*.08+t*4)*(18+bass*50);
+    }
     t+=0.014+bass*0.035;const mode=visMode.value;
     fbCtx.clearRect(0,0,fbCanvas.width,fbCanvas.height);fbCtx.drawImage(canvas,0,0,fbCanvas.width,fbCanvas.height);
     ctx.save();ctx.globalAlpha=0.92;ctx.translate(cx,cy);ctx.rotate((mode==='vortex'?0.018:-0.008)+bass*0.02);
@@ -333,13 +432,13 @@
   }
 
   visToggle.onclick=()=>{
-    visOn=!visOn;if(visOn)ensureAudio();
+    visOn=!visOn;if(visOn&&sourceMode==='local')ensureAudio();
     document.body.classList.toggle('visualizer-on',visOn);visToggle.setAttribute('aria-pressed',String(visOn));
     visToggle.textContent=`Visualisierer: ${visOn?'An':'Aus'}`;
-    if(visOn){raf=requestAnimationFrame(drawMilkDrop);}
+    if(visOn)syncVisLoop();
     else{if(raf)cancelAnimationFrame(raf);raf=null;ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);}
   };
-  visMode.onchange=()=>{if(visOn&&!raf)raf=requestAnimationFrame(drawMilkDrop);};
+  visMode.onchange=()=>syncVisLoop();
 
   function setEqOpen(open){
     eqWindow.classList.toggle('is-open',open);
@@ -390,14 +489,12 @@
         gameTag=document.getElementById('gameTag'),gameLabel=document.getElementById('gameLabel'),gameHint=document.getElementById('gameHint');
   let activeGame='snake',timer=null,running=false,score=0;
 
-  // Snake
   const cell=16,count=20;let snake,food,dir,nextDir,snakeReady=true;
   const spawnFood=()=>{let p;do{p={x:Math.floor(Math.random()*count),y:Math.floor(Math.random()*count)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));return p};
   function snakeSetup(){snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10}];food=spawnFood();dir={x:1,y:0};nextDir={x:1,y:0};score=0;snakeReady=true;scoreEl.textContent='000';snakeDraw('START');}
   function snakeDraw(msg=''){g.fillStyle='#182220';g.fillRect(0,0,320,320);g.fillStyle='#d75631';g.fillRect(food.x*cell+3,food.y*cell+3,10,10);snake.forEach((s,i)=>{g.fillStyle=i===0?'#f4ead4':'#d8ed74';g.fillRect(s.x*cell+1,s.y*cell+1,14,14)});if(msg)overlay(msg);}
   function snakeStep(){dir=nextDir;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=count||h.y>=count||snake.some(s=>s.x===h.x&&s.y===h.y)){gameOver('GAME OVER · '+score);return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;scoreEl.textContent=String(score).padStart(3,'0');food=spawnFood();}else snake.pop();snakeDraw();}
 
-  // Tetris
   const cols=10,rows=20,tCell=16,tOffX=80;
   const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
   let board,curPiece;
@@ -409,7 +506,6 @@
   function tetrisDraw(msg=''){g.fillStyle='#101816';g.fillRect(0,0,320,320);g.fillStyle='#23312d';g.fillRect(tOffX,0,cols*tCell,320);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(board[y][x]){g.fillStyle='#8bb5c0';g.fillRect(tOffX+x*tCell+1,y*tCell+1,14,14);}curPiece.m.forEach((r,y)=>r.forEach((v,x)=>{if(v){g.fillStyle='#d8ed74';g.fillRect(tOffX+(curPiece.x+x)*tCell+1,(curPiece.y+y)*tCell+1,14,14);}}));if(msg)overlay(msg);}
   function tetrisStep(){if(!collides(curPiece.m,curPiece.x,curPiece.y+1))curPiece.y++;else lockPiece();tetrisDraw();}
 
-  // Retro-Racer (Dauergas)
   let carX,roadShift,traffic,distTick;
   function racerSetup(){carX=144;roadShift=0;traffic=[];distTick=0;score=0;scoreEl.textContent='000';racerDraw('DAUERGAS');}
   function racerDraw(msg=''){g.fillStyle='#1f2c26';g.fillRect(0,0,320,320);g.fillStyle='#3b3f45';g.fillRect(64,0,192,320);g.fillStyle='#d8ed74';g.fillRect(60,0,4,320);g.fillRect(256,0,4,320);g.strokeStyle='#f4ead4';g.setLineDash([18,18]);g.lineDashOffset=-roadShift;g.beginPath();g.moveTo(160,0);g.lineTo(160,320);g.stroke();g.setLineDash([]);traffic.forEach(tCar=>{g.fillStyle='#6b8e9a';g.fillRect(tCar.x,tCar.y,32,48);});g.fillStyle='#d75631';g.fillRect(carX,254,32,48);if(msg)overlay(msg);}
