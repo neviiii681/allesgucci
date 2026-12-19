@@ -188,7 +188,7 @@
 
           <section class="spotify-panel is-hidden" id="spotifyPanel">
             <h3>Spotify Login (Premium)</h3>
-            <p class="spotify-note">Melde dich mit deinem Spotify-Developer-Client an, um den Status zu koppeln. Der EQ greift bei Spotify nicht; der Visualizer läuft im Random-Takt und pausiert bei Pause.</p>
+            <p class="spotify-note">Melde dich mit deinem Spotify-Developer-Client an, um den Status zu koppeln. Der EQ greift bei Spotify nicht; der Visualizer läuft im Random-Takt und geht bei Pause in den Standby.</p>
             <div class="spotify-grid">
               <label>Spotify Client-ID
                 <input id="spotifyClientId" type="text" placeholder="z. B. 4b8c... (aus Spotify Dashboard)">
@@ -197,14 +197,14 @@
             <div class="spotify-actions">
               <button class="primary" id="spotifyLoginBtn" type="button">Mit Spotify verbinden</button>
               <button id="spotifyPlayBtn" type="button">Play (Status)</button>
-              <button id="spotifyPauseBtn" type="button">Pause (Stoppt Vis)</button>
+              <button id="spotifyPauseBtn" type="button">Pause (Standby)</button>
               <button id="spotifyLogoutBtn" type="button">Trennen</button>
             </div>
           </section>
 
           <section class="sc-panel is-hidden" id="scPanel">
             <h3>SoundCloud Playlist / Track</h3>
-            <p class="sc-note">Link einfügen und laden. Play/Pause steuerst du direkt im SoundCloud-Widget; der Visualizer läuft im Random-Takt und versucht, über Widget-Events mitzupausieren.</p>
+            <p class="sc-note">Link einfügen und laden. Play/Pause steuerst du direkt im SoundCloud-Widget; bei Pause geht der Visualizer in den Standby.</p>
             <div class="sc-grid">
               <label>SoundCloud-Link
                 <input id="scUrlInput" type="url" placeholder="https://soundcloud.com/artist/sets/playlist">
@@ -213,7 +213,7 @@
             <div class="sc-actions">
               <button class="primary" id="scLoadBtn" type="button">Playlist laden</button>
               <button id="scVisPlayBtn" type="button">Vis: Läuft</button>
-              <button id="scVisPauseBtn" type="button">Vis: Pause</button>
+              <button id="scVisPauseBtn" type="button">Vis: Standby</button>
               <button id="scClearBtn" type="button">Leeren</button>
             </div>
             <div class="sc-frame-wrap" id="scFrameWrap">
@@ -407,25 +407,35 @@
   }
   document.getElementById('previousTrack').onclick=()=>selectTrack(idx-1,!audio.paused);
   document.getElementById('nextTrack').onclick=()=>selectTrack(idx+1,!audio.paused);
-  document.getElementById('stopTrack').onclick=()=>{stopReq=true;audio.pause();audio.currentTime=0;syncProg();setStatus('GESTOPPT');syncBtn();syncVisLoop();};
+  document.getElementById('stopTrack').onclick=()=>{stopReq=true;audio.pause();audio.currentTime=0;syncProg();setStatus('GESTOPPT');syncBtn();syncVisState();};
   playPause.onclick=()=>audio.paused?playNow():audio.pause();
   listEl.onclick=e=>{const b=e.target.closest('[data-track-index]');if(b)selectTrack(Number(b.dataset.trackIndex),true);};
-  audio.addEventListener('play',()=>{stopReq=false;setStatus('SPIELT');syncBtn();syncVisLoop();});
-  audio.addEventListener('pause',()=>{syncBtn();if(stopReq)setStatus('GESTOPPT');else if(audio.currentTime>0&&!audio.ended)setStatus('PAUSIERT');else if(!audio.ended)setStatus('BEREIT');syncVisLoop();});
-  audio.addEventListener('ended',()=>{if(idx+1<tracks.length)selectTrack(idx+1,true);else{audio.currentTime=0;syncProg();setStatus('BEREIT');syncBtn();syncVisLoop();}});
+  audio.addEventListener('play',()=>{stopReq=false;setStatus('SPIELT');syncBtn();syncVisState();});
+  audio.addEventListener('pause',()=>{syncBtn();if(stopReq)setStatus('GESTOPPT');else if(audio.currentTime>0&&!audio.ended)setStatus('PAUSIERT');else if(!audio.ended)setStatus('BEREIT');syncVisState();});
+  audio.addEventListener('ended',()=>{if(idx+1<tracks.length)selectTrack(idx+1,true);else{audio.currentTime=0;syncProg();setStatus('BEREIT');syncBtn();syncVisState();}});
   audio.addEventListener('timeupdate',syncProg);audio.addEventListener('loadedmetadata',syncProg);audio.addEventListener('durationchange',syncProg);
   seekBar.oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seekBar.value);};
   volEl.oninput=()=>{audio.volume=Number(volEl.value);};audio.volume=Number(volEl.value);
 
-  function shouldVisRun(){
-    if(!visOn)return false;
+  function isPlaybackActive(){
     if(sourceMode==='local')return !audio.paused&&!audio.ended;
     if(sourceMode==='spotify')return spotifyPlaying;
     return scPlaying;
   }
-  function syncVisLoop(){
-    if(shouldVisRun()){if(!raf)raf=requestAnimationFrame(drawMilkDrop);}
-    else if(raf){cancelAnimationFrame(raf);raf=null;}
+  function syncVisState(){
+    if(!visOn){
+      if(raf){cancelAnimationFrame(raf);raf=null;}
+      return;
+    }
+    const active=isPlaybackActive();
+    if(sourceMode==='local'){
+      visFooterMode.textContent=active?'AUDIO-REAKTIV':'STANDBY (PAUSE)';
+    }else if(sourceMode==='spotify'){
+      visFooterMode.textContent=active?'RANDOM-TAKT':'STANDBY (PAUSE)';
+    }else{
+      visFooterMode.textContent=active?'RANDOM-TAKT (WIDGET)':'STANDBY (PAUSE)';
+    }
+    if(!raf)raf=requestAnimationFrame(drawMilkDrop);
   }
 
   function setSourceMode(mode){
@@ -439,23 +449,23 @@
     spotifyPanel.classList.toggle('is-hidden',!isSpot);
     scPanel.classList.toggle('is-hidden',!isSc);
     if(isLocal){
-      sourceTag.textContent='Winamp + MilkDrop';deckSourceLabel.textContent='LOKAL-DECK';visFooterMode.textContent='AUDIO-REAKTIV';
+      sourceTag.textContent='Winamp + MilkDrop';deckSourceLabel.textContent='LOKAL-DECK';
       titleEl.textContent=tracks[idx].title;syncProg();setStatus(!audio.paused&&!audio.ended?'SPIELT':'BEREIT');
       hintEl.textContent='Eigene Songs bleiben nur bis zum Schließen der Seite im Speicher.';
     }else if(isSpot){
       audio.pause();
-      sourceTag.textContent='Spotify + Random Vis';deckSourceLabel.textContent='SPOTIFY-DECK';visFooterMode.textContent='RANDOM-TAKT (PAUSE-SYNC)';
+      sourceTag.textContent='Spotify + Standby Vis';deckSourceLabel.textContent='SPOTIFY-DECK';
       titleEl.textContent=spotifyConnected?'Spotify Verbunden':'Spotify Login';clockEl.textContent='PREMIUM';
       setStatus(spotifyPlaying?'SPIELT':'PAUSIERT');
-      hintEl.textContent='Spotify-Modus: Visualizer läuft zufällig und pausiert bei Pause.';
+      hintEl.textContent='Spotify-Modus: Visualizer läuft im Random-Takt und geht bei Pause in den Standby.';
     }else{
       audio.pause();
-      sourceTag.textContent='SoundCloud + Random Vis';deckSourceLabel.textContent='SOUNDCLOUD-DECK';visFooterMode.textContent='RANDOM-TAKT (WIDGET)';
+      sourceTag.textContent='SoundCloud + Standby Vis';deckSourceLabel.textContent='SOUNDCLOUD-DECK';
       titleEl.textContent='SoundCloud Widget';clockEl.textContent='EMBED';
       setStatus(scPlaying?'SPIELT':'PAUSIERT');
       hintEl.textContent='SoundCloud-Modus: Play/Pause im Widget nutzen; Vis-Tasten als Fallback.';
     }
-    syncVisLoop();
+    syncVisState();
   }
   document.getElementById('tabLocal').onclick=()=>setSourceMode('local');
   document.getElementById('tabSpotify').onclick=()=>setSourceMode('spotify');
@@ -467,11 +477,11 @@
     spotifyConnected=true;spotifyPlaying=true;
     titleEl.textContent='Spotify Session Aktiv';setStatus('SPIELT');
     hintEl.textContent='Hinweis: Für echten OAuth-Redirect auf GitHub Pages die Redirect-URI im Spotify Dashboard hinterlegen.';
-    syncVisLoop();
+    syncVisState();
   };
-  spotifyPlayBtn.onclick=()=>{spotifyPlaying=true;setStatus('SPIELT');syncVisLoop();};
-  spotifyPauseBtn.onclick=()=>{spotifyPlaying=false;setStatus('PAUSIERT');syncVisLoop();};
-  spotifyLogoutBtn.onclick=()=>{spotifyConnected=false;spotifyPlaying=false;titleEl.textContent='Spotify Login';setStatus('BEREIT');syncVisLoop();};
+  spotifyPlayBtn.onclick=()=>{spotifyPlaying=true;setStatus('SPIELT');syncVisState();};
+  spotifyPauseBtn.onclick=()=>{spotifyPlaying=false;setStatus('PAUSIERT');syncVisState();};
+  spotifyLogoutBtn.onclick=()=>{spotifyConnected=false;spotifyPlaying=false;titleEl.textContent='Spotify Login';setStatus('BEREIT');syncVisState();};
 
   scLoadBtn.onclick=()=>{
     const raw=scUrlInput.value.trim();
@@ -480,19 +490,19 @@
     }
     scFrame.src=`https://w.soundcloud.com/player/?url=${encodeURIComponent(raw)}&auto_play=false&visual=false&color=%23d75631`;
     titleEl.textContent='SoundCloud Geladen';setStatus('BEREIT');
-    hintEl.textContent='Playlist geladen. Starte im Widget – falls der Vis nicht automatisch folgt, nutze Vis: Läuft/Pause.';
+    hintEl.textContent='Playlist geladen. Starte im Widget – falls der Vis nicht automatisch folgt, nutze Vis: Läuft/Standby.';
   };
-  scVisPlayBtn.onclick=()=>{scPlaying=true;setStatus('SPIELT');syncVisLoop();};
-  scVisPauseBtn.onclick=()=>{scPlaying=false;setStatus('PAUSIERT');syncVisLoop();};
-  scClearBtn.onclick=()=>{scUrlInput.value='';scFrame.src='about:blank';scPlaying=false;titleEl.textContent='SoundCloud Widget';setStatus('BEREIT');syncVisLoop();};
+  scVisPlayBtn.onclick=()=>{scPlaying=true;setStatus('SPIELT');syncVisState();};
+  scVisPauseBtn.onclick=()=>{scPlaying=false;setStatus('PAUSIERT');syncVisState();};
+  scClearBtn.onclick=()=>{scUrlInput.value='';scFrame.src='about:blank';scPlaying=false;titleEl.textContent='SoundCloud Widget';setStatus('BEREIT');syncVisState();};
 
   window.addEventListener('message',e=>{
     if(e.source!==scFrame.contentWindow)return;
     let data=e.data;
     if(typeof data==='string'){try{data=JSON.parse(data);}catch{return;}}
     if(!data||typeof data.method!=='string')return;
-    if(data.method==='play'||data.method==='ready'){scPlaying=true;if(sourceMode==='soundcloud')setStatus('SPIELT');syncVisLoop();}
-    if(data.method==='pause'||data.method==='finish'){scPlaying=false;if(sourceMode==='soundcloud')setStatus('PAUSIERT');syncVisLoop();}
+    if(data.method==='play'||data.method==='ready'){scPlaying=true;if(sourceMode==='soundcloud')setStatus('SPIELT');syncVisState();}
+    if(data.method==='pause'||data.method==='finish'){scPlaying=false;if(sourceMode==='soundcloud')setStatus('PAUSIERT');syncVisState();}
   });
 
   function resize(){
@@ -504,43 +514,59 @@
   window.addEventListener('resize',resize);resize();
 
   function drawMilkDrop(){
-    raf=null;if(!shouldVisRun())return;
+    raf=null;if(!visOn)return;
     const w=window.innerWidth,h=window.innerHeight,cx=w/2,cy=h/2;
+    const active=isPlaybackActive();
     const freq=new Uint8Array(analyser?analyser.frequencyBinCount:128);const wave=new Uint8Array(analyser?analyser.fftSize:256);
-    let bass=0.18,treble=0.15;
-    if(sourceMode==='local'&&analyser){
-      analyser.getByteFrequencyData(freq);analyser.getByteTimeDomainData(wave);
-      bass=0;for(let i=0;i<16;i++)bass+=freq[i];bass=(bass/(16*255))||0.15;
-      treble=0;for(let i=40;i<120;i++)treble+=freq[i];treble=(treble/(80*255))||0.1;
+    let bass=0.04,treble=0.03;
+    if(active){
+      if(sourceMode==='local'&&analyser){
+        analyser.getByteFrequencyData(freq);analyser.getByteTimeDomainData(wave);
+        bass=0;for(let i=0;i<16;i++)bass+=freq[i];bass=(bass/(16*255))||0.15;
+        treble=0;for(let i=40;i<120;i++)treble+=freq[i];treble=(treble/(80*255))||0.1;
+      }else{
+        bass=0.25+0.25*Math.sin(t*2.1)+0.15*Math.random();
+        treble=0.2+0.2*Math.cos(t*3.7)+0.15*Math.random();
+        for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*.08+t*4)*(18+bass*50);
+      }
     }else{
-      bass=0.25+0.25*Math.sin(t*2.1)+0.15*Math.random();
-      treble=0.2+0.2*Math.cos(t*3.7)+0.15*Math.random();
-      for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*.08+t*4)*(18+bass*50);
+      bass=0.03+0.02*Math.sin(t*1.2);
+      treble=0.02+0.015*Math.cos(t*0.9);
+      for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*.05+t*1.5)*4;
     }
-    t+=0.014+bass*0.035;const mode=visMode.value;
+    t+=active?(0.014+bass*0.035):0.004;
+    const mode=visMode.value;
     fbCtx.clearRect(0,0,fbCanvas.width,fbCanvas.height);fbCtx.drawImage(canvas,0,0,fbCanvas.width,fbCanvas.height);
-    ctx.save();ctx.globalAlpha=0.92;ctx.translate(cx,cy);ctx.rotate((mode==='vortex'?0.018:-0.008)+bass*0.02);
-    const scale=1.02+bass*0.045;ctx.scale(scale,scale);ctx.drawImage(fbCanvas,-cx,-cy,w,h);ctx.restore();
-    ctx.fillStyle='rgba(0,0,0,0.14)';ctx.fillRect(0,0,w,h);
+    ctx.save();ctx.globalAlpha=active?0.92:0.96;ctx.translate(cx,cy);ctx.rotate(active?((mode==='vortex'?0.018:-0.008)+bass*0.02):0.002);
+    const scale=active?(1.02+bass*0.045):1.003;ctx.scale(scale,scale);ctx.drawImage(fbCanvas,-cx,-cy,w,h);ctx.restore();
+    ctx.fillStyle=active?'rgba(0,0,0,0.14)':'rgba(0,0,0,0.08)';ctx.fillRect(0,0,w,h);
     if(mode==='vortex'||mode==='plasma'){
       for(const p of particles){
-        p.a+=p.s*(0.6+bass*3.2);p.r+=0.0018+treble*0.008;
+        p.a+=p.s*(active?(0.6+bass*3.2):0.18);
+        p.r+=(active?(0.0018+treble*0.008):0.0004);
         if(p.r>1.15){p.r=0.02;p.a=Math.random()*Math.PI*2;}
-        const dist=p.r*Math.hypot(cx,cy),x=cx+Math.cos(p.a)*dist+(mode==='plasma'?Math.sin(t*3+p.r*12)*35:0),y=cy+Math.sin(p.a)*dist+(mode==='plasma'?Math.cos(t*2+p.a*4)*35:0);
-        ctx.fillStyle=`hsla(${(p.hue+t*45+bass*120)%360},95%,${52+bass*28}%,${0.35+p.r*0.55})`;ctx.beginPath();ctx.arc(x,y,1.5+bass*6*p.r,0,Math.PI*2);ctx.fill();
+        const dist=p.r*Math.hypot(cx,cy),
+              drift=active?35:8,
+              x=cx+Math.cos(p.a)*dist+(mode==='plasma'?Math.sin(t*3+p.r*12)*drift:0),
+              y=cy+Math.sin(p.a)*dist+(mode==='plasma'?Math.cos(t*2+p.a*4)*drift:0);
+        const alpha=active?(0.35+p.r*0.55):(0.12+p.r*0.18);
+        ctx.fillStyle=`hsla(${(p.hue+t*(active?45:12)+bass*120)%360},${active?95:45}%,${active?(52+bass*28):42}%,${alpha})`;
+        ctx.beginPath();ctx.arc(x,y,(active?(1.5+bass*6*p.r):(1+p.r*2)),0,Math.PI*2);ctx.fill();
       }
     }
     if(mode==='tunnel'){
       for(let r=1;r<=10;r++){
-        const rad=((r*0.1+t*0.25)%1)*Math.hypot(cx,cy);
-        ctx.strokeStyle=`hsla(${(t*70+r*28)%360},90%,60%,${0.22+bass*0.45})`;ctx.lineWidth=1.5+bass*4;ctx.beginPath();
-        for(let i=0;i<=64;i++){const a=(i/64)*Math.PI*2,warp=Math.sin(a*6+t*4)*bass*26,x=cx+Math.cos(a)*(rad+warp),y=cy+Math.sin(a)*(rad+warp);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+        const rad=((r*0.1+t*(active?0.25:0.06))%1)*Math.hypot(cx,cy);
+        ctx.strokeStyle=`hsla(${(t*(active?70:20)+r*28)%360},${active?90:40}%,${active?60:45}%,${active?(0.22+bass*0.45):0.12})`;
+        ctx.lineWidth=active?(1.5+bass*4):1;ctx.beginPath();
+        for(let i=0;i<=64;i++){const a=(i/64)*Math.PI*2,warp=Math.sin(a*6+t*4)*(active?bass*26:3),x=cx+Math.cos(a)*(rad+warp),y=cy+Math.sin(a)*(rad+warp);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
         ctx.closePath();ctx.stroke();
       }
     }
-    const ringBase=Math.min(w,h)*(mode==='scope'?0.26:0.14)*(0.85+bass*0.35);
-    ctx.strokeStyle=`hsla(${(t*90)%360},100%,70%,${mode==='scope'?0.92:0.55})`;ctx.lineWidth=mode==='scope'?3.5:2;ctx.beginPath();
-    for(let i=0;i<=wave.length;i++){const a=(i/wave.length)*Math.PI*2,v=(wave[i%wave.length]-128)/128,rad=ringBase+v*(mode==='scope'?150:70),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    const ringBase=Math.min(w,h)*(mode==='scope'?0.26:0.14)*(active?(0.85+bass*0.35):0.96);
+    ctx.strokeStyle=`hsla(${(t*(active?90:25))%360},${active?100:40}%,${active?70:55}%,${active?(mode==='scope'?0.92:0.55):0.25})`;
+    ctx.lineWidth=active?(mode==='scope'?3.5:2):1.2;ctx.beginPath();
+    for(let i=0;i<=wave.length;i++){const a=(i/wave.length)*Math.PI*2,v=(wave[i%wave.length]-128)/128,rad=ringBase+v*(active?(mode==='scope'?150:70):12),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
     ctx.closePath();ctx.stroke();
     raf=requestAnimationFrame(drawMilkDrop);
   }
@@ -549,10 +575,10 @@
     visOn=!visOn;if(visOn&&sourceMode==='local')ensureAudio();
     document.body.classList.toggle('visualizer-on',visOn);visToggle.setAttribute('aria-pressed',String(visOn));
     visToggle.textContent=`Visualisierer: ${visOn?'An':'Aus'}`;
-    if(visOn)syncVisLoop();
+    if(visOn)syncVisState();
     else{if(raf)cancelAnimationFrame(raf);raf=null;ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);}
   };
-  visMode.onchange=()=>syncVisLoop();
+  visMode.onchange=()=>syncVisState();
 
   function setEqOpen(open){
     eqWindow.classList.toggle('is-open',open);
@@ -620,10 +646,37 @@
   function tetrisDraw(msg=''){g.fillStyle='#101816';g.fillRect(0,0,320,320);g.fillStyle='#23312d';g.fillRect(tOffX,0,cols*tCell,320);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(board[y][x]){g.fillStyle='#8bb5c0';g.fillRect(tOffX+x*tCell+1,y*tCell+1,14,14);}curPiece.m.forEach((r,y)=>r.forEach((v,x)=>{if(v){g.fillStyle='#d8ed74';g.fillRect(tOffX+(curPiece.x+x)*tCell+1,(curPiece.y+y)*tCell+1,14,14);}}));if(msg)overlay(msg);}
   function tetrisStep(){if(!collides(curPiece.m,curPiece.x,curPiece.y+1))curPiece.y++;else lockPiece();tetrisDraw();}
 
-  let carX,roadShift,traffic,distTick;
-  function racerSetup(){carX=144;roadShift=0;traffic=[];distTick=0;score=0;scoreEl.textContent='000';racerDraw('DAUERGAS');}
+  const racerLanes=[82,144,206];
+  let carX,roadShift,traffic,distTick,spawnCooldown;
+  function racerSetup(){carX=144;roadShift=0;traffic=[];distTick=0;spawnCooldown=0;score=0;scoreEl.textContent='000';racerDraw('DAUERGAS');}
   function racerDraw(msg=''){g.fillStyle='#1f2c26';g.fillRect(0,0,320,320);g.fillStyle='#3b3f45';g.fillRect(64,0,192,320);g.fillStyle='#d8ed74';g.fillRect(60,0,4,320);g.fillRect(256,0,4,320);g.strokeStyle='#f4ead4';g.setLineDash([18,18]);g.lineDashOffset=-roadShift;g.beginPath();g.moveTo(160,0);g.lineTo(160,320);g.stroke();g.setLineDash([]);traffic.forEach(tCar=>{g.fillStyle='#6b8e9a';g.fillRect(tCar.x,tCar.y,32,48);});g.fillStyle='#d75631';g.fillRect(carX,254,32,48);if(msg)overlay(msg);}
-  function racerStep(){roadShift=(roadShift+12)%36;distTick++;if(distTick%4===0){score+=5;scoreEl.textContent=String(score).padStart(3,'0');}if(Math.random()<0.08){const lanes=[82,144,206];traffic.push({x:lanes[Math.floor(Math.random()*lanes.length)],y:-54});}traffic.forEach(tCar=>tCar.y+=7+(score/250));traffic=traffic.filter(tCar=>tCar.y<340);if(traffic.some(tCar=>Math.abs(tCar.x-carX)<28&&tCar.y+44>254&&tCar.y<298)){gameOver('CRASH · '+score);return;}racerDraw();}
+  function pickSafeRacerLane(){
+    const blockedLanes=new Set(traffic.filter(tCar=>tCar.y<122).map(tCar=>tCar.lane));
+    if(blockedLanes.size>=racerLanes.length-1)return -1;
+    const candidates=racerLanes.map((_,lane)=>lane).filter(lane=>{
+      if(blockedLanes.has(lane))return false;
+      return !traffic.some(tCar=>tCar.lane===lane&&tCar.y<105);
+    });
+    if(!candidates.length)return -1;
+    return candidates[Math.floor(Math.random()*candidates.length)];
+  }
+  function racerStep(){
+    roadShift=(roadShift+12)%36;distTick++;
+    if(distTick%4===0){score+=5;scoreEl.textContent=String(score).padStart(3,'0');}
+    if(spawnCooldown>0)spawnCooldown--;
+    if(spawnCooldown===0&&Math.random()<0.14){
+      const lane=pickSafeRacerLane();
+      if(lane!==-1){
+        traffic.push({lane,x:racerLanes[lane],y:-54});
+        spawnCooldown=Math.max(10,16-Math.floor(score/400));
+      }
+    }
+    const speed=6.5+Math.min(4.5,score/350);
+    traffic.forEach(tCar=>tCar.y+=speed);
+    traffic=traffic.filter(tCar=>tCar.y<340);
+    if(traffic.some(tCar=>Math.abs(tCar.x-carX)<24&&tCar.y+42>258&&tCar.y<294)){gameOver('CRASH · '+score);return;}
+    racerDraw();
+  }
 
   function overlay(msg){g.fillStyle='rgba(0,0,0,.7)';g.fillRect(32,138,256,44);g.fillStyle='#d8ed74';g.font='bold 14px monospace';g.textAlign='center';g.fillText(msg,160,165);}
   function stopLoop(){running=false;clearInterval(timer);timer=null;}
@@ -640,7 +693,7 @@
     document.querySelectorAll('.game-tab').forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
     if(activeGame==='snake'){gameTag.textContent='Schlange.exe';gameLabel.textContent='SPIELER 1 · SNAKE';gameHint.textContent='Pfeiltasten / WASD oder Tasten';}
     else if(activeGame==='tetris'){gameTag.textContent='Klötzchen.exe';gameLabel.textContent='SPIELER 1 · TETRIS';gameHint.textContent='▲ Drehen · ◀/▶ Schieben · ▼ Fall';}
-    else{gameTag.textContent='Turbo.exe';gameLabel.textContent='SPIELER 1 · RACER';gameHint.textContent='Dauergas aktiv · ◀/▶ Lenken';}
+    else{gameTag.textContent='Turbo.exe';gameLabel.textContent='SPIELER 1 · RACER';gameHint.textContent='Dauergas aktiv · immer mindestens 1 Spur frei';}
     resetCurrent();
   });
 
