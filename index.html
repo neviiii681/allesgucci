@@ -187,7 +187,7 @@
 
           <section class="sc-panel is-hidden" id="scPanel">
             <h3>SoundCloud Playlist / Track</h3>
-            <p class="sc-note">Link einfügen und laden. Play/Pause steuerst du im Widget; der Visualizer läuft im kräftigen Wellen-Takt und geht bei Pause in den Standby.</p>
+            <p class="sc-note">Link einfügen und laden. Play/Pause steuerst du im Widget; der Visualizer simuliert den Ring wie im Lokal-Deck und geht bei Pause in den Standby.</p>
             <div class="sc-grid">
               <label>SoundCloud-Link
                 <input id="scUrlInput" type="url" placeholder="https://soundcloud.com/artist/sets/playlist">
@@ -414,7 +414,7 @@
     if(sourceMode==='local'){
       visFooterMode.textContent=active?'AUDIO-REAKTIV':'STANDBY (PAUSE)';
     }else{
-      visFooterMode.textContent=active?'WELLEN-TAKT (SC)':'STANDBY (PAUSE)';
+      visFooterMode.textContent=active?'RING-SIM (SC)':'STANDBY (PAUSE)';
     }
     if(!raf)raf=requestAnimationFrame(drawMilkDrop);
   }
@@ -443,10 +443,10 @@
       audio.pause();
       if(scWidget){try{scWidget.pause();}catch{}}
       scPlaying=false;
-      sourceTag.textContent='SoundCloud + Wellen Vis';deckSourceLabel.textContent='SOUNDCLOUD-DECK';
+      sourceTag.textContent='SoundCloud + Ring Vis';deckSourceLabel.textContent='SOUNDCLOUD-DECK';
       titleEl.textContent='SoundCloud Widget';clockEl.textContent='EMBED';
       setStatus('BEREIT');
-      hintEl.textContent='SoundCloud-Modus: Kein EQ im Vollbild. Starte im Widget für den Wellen-Takt.';
+      hintEl.textContent='SoundCloud-Modus: Kein EQ im Vollbild. Starte im Widget für den Ring-Visualizer.';
       setEqOpen(false);
     }
     syncVisState();
@@ -503,6 +503,11 @@
   }
   window.addEventListener('resize',resize);resize();
 
+  function hashNoise(x){
+    const s=Math.sin(x*127.1+t*311.7)*43758.5453123;
+    return (s-Math.floor(s))*2-1;
+  }
+
   function drawMilkDrop(){
     raf=null;if(!visOn)return;
     const w=window.innerWidth,h=window.innerHeight,cx=w/2,cy=h/2;
@@ -515,15 +520,18 @@
         bass=0;for(let i=0;i<16;i++)bass+=freq[i];bass=(bass/(16*255))||0.15;
         treble=0;for(let i=40;i<120;i++)treble+=freq[i];treble=(treble/(80*255))||0.1;
       }else{
-        // Kräftiger, lebendiger Wellen-Takt mit Beat-Pumpen (ohne Dauer-Clippen)
-        const beat=Math.pow(Math.max(0,Math.sin(t*3.1)),2.4);
-        const swell=0.5+0.5*Math.sin(t*1.15);
-        bass=0.22+swell*0.32+beat*0.42;
-        treble=0.18+0.26*Math.cos(t*2.3)+beat*0.24;
+        // Ausgefranster MilkDrop-Ring wie im Lokal-Deck (mehrschichtige Oberwellen + Rauschen)
+        const beat=Math.pow(Math.max(0,Math.sin(t*3.3)),2.2);
+        const swell=0.5+0.5*Math.sin(t*1.25);
+        bass=0.28+swell*0.32+beat*0.4;
+        treble=0.26+0.28*Math.cos(t*2.7)+beat*0.26;
         for(let i=0;i<wave.length;i++){
-          const env=0.3+0.7*Math.sin((i/wave.length)*Math.PI*2);
-          const wWave=Math.sin(i*0.11+t*7.2)*0.7+Math.sin(i*0.23-t*4.5)*0.3;
-          wave[i]=128+wWave*env*(26+bass*78);
+          const k=i/wave.length;
+          const h1=Math.sin(k*Math.PI*22+t*14)*0.35;
+          const h2=Math.cos(k*Math.PI*47-t*21)*0.25;
+          const h3=hashNoise(i*0.65)*0.55;
+          const v=(h1+h2+h3)*(0.45+bass*0.95);
+          wave[i]=Math.max(0,Math.min(255,128+v*96));
         }
       }
     }else{
@@ -531,12 +539,12 @@
       treble=0.02+0.015*Math.cos(t*0.9);
       for(let i=0;i<wave.length;i++)wave[i]=128+Math.sin(i*0.05+t*1.5)*4;
     }
-    t+=active?(sourceMode==='local'?(0.014+bass*0.035):0.026):0.004;
+    t+=active?(sourceMode==='local'?(0.014+bass*0.035):0.028):0.004;
     const mode=visMode.value;
     fbCtx.clearRect(0,0,fbCanvas.width,fbCanvas.height);fbCtx.drawImage(canvas,0,0,fbCanvas.width,fbCanvas.height);
-    ctx.save();ctx.globalAlpha=active?0.92:0.96;ctx.translate(cx,cy);ctx.rotate(active?((mode==='vortex'?0.024:-0.012)+bass*0.028):0.002);
-    const scale=active?(1.025+bass*0.055):1.003;ctx.scale(scale,scale);ctx.drawImage(fbCanvas,-cx,-cy,w,h);ctx.restore();
-    ctx.fillStyle=active?'rgba(0,0,0,0.16)':'rgba(0,0,0,0.08)';ctx.fillRect(0,0,w,h);
+    ctx.save();ctx.globalAlpha=active?0.94:0.96;ctx.translate(cx,cy);ctx.rotate(active?((mode==='vortex'?0.024:-0.012)+bass*0.028):0.002);
+    const scale=active?(1.028+bass*0.058):1.003;ctx.scale(scale,scale);ctx.drawImage(fbCanvas,-cx,-cy,w,h);ctx.restore();
+    ctx.fillStyle=active?'rgba(0,0,0,0.14)':'rgba(0,0,0,0.08)';ctx.fillRect(0,0,w,h);
     if(mode==='vortex'||mode==='plasma'){
       for(const p of particles){
         p.a+=p.s*(active?(0.9+bass*4.2):0.18);
@@ -560,11 +568,15 @@
         ctx.closePath();ctx.stroke();
       }
     }
-    const ringBase=Math.min(w,h)*(mode==='scope'?0.26:0.14)*(active?(0.84+bass*0.42):0.96);
-    ctx.strokeStyle=`hsla(${(t*(active?98:25))%360},${active?100:40}%,${active?70:55}%,${active?(mode==='scope'?0.94:0.65):0.25})`;
-    ctx.lineWidth=active?(mode==='scope'?3.8:2.6):1.2;ctx.beginPath();
-    for(let i=0;i<=wave.length;i++){const a=(i/wave.length)*Math.PI*2,v=(wave[i%wave.length]-128)/128,rad=ringBase+v*(active?(mode==='scope'?165:88):12),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+    const ringBase=Math.min(w,h)*(mode==='scope'?0.26:0.14)*(active?(0.85+bass*0.38):0.96);
+    ctx.save();
+    ctx.strokeStyle=`hsla(${(t*(active?98:25))%360},${active?100:40}%,${active?70:55}%,${active?(mode==='scope'?0.96:0.65):0.25})`;
+    ctx.shadowColor=active?`hsla(${(t*98)%360},100%,65%,0.85)`:'transparent';
+    ctx.shadowBlur=active?(mode==='scope'?24:10):0;
+    ctx.lineWidth=active?(mode==='scope'?3.4:2.4):1.2;ctx.beginPath();
+    for(let i=0;i<=wave.length;i++){const a=(i/wave.length)*Math.PI*2,v=(wave[i%wave.length]-128)/128,rad=ringBase+v*(active?(mode==='scope'?185:88):12),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
     ctx.closePath();ctx.stroke();
+    ctx.restore();
     raf=requestAnimationFrame(drawMilkDrop);
   }
 
